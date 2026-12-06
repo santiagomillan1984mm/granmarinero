@@ -314,6 +314,27 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
  .lang-btn{left:14px;bottom:16px;font-size:.9rem;padding:.45em .8em .45em .6em;gap:6px}.lang-btn .l{display:none}.lang-btn .s{display:inline}
 }
 
+
+/* DETALLE DE CADA USO */
+.uses li{cursor:pointer}
+.uses li .more{display:block;font-style:normal;color:var(--c);font-weight:700;font-size:.8rem;margin-top:4px}
+.um .pmc{grid-template-columns:1fr 1fr}
+.um-img{background:#000;display:flex}
+.um-img img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.um-body{padding:26px}
+.um-body .char{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+.um-body h3{font-family:"Zilla Slab",serif;font-size:1.6rem;line-height:1.15;margin:.2em 0 .3em}
+.um-body p{color:#b4c6d6;font-size:.95rem}
+.um-body h4{font-family:"Big Shoulders Display",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);font-size:.95rem;margin:16px 0 8px}
+.um-body ol{counter-reset:k;list-style:none;display:grid;gap:9px}
+.um-body ol li{counter-increment:k;display:grid;grid-template-columns:26px 1fr;gap:10px;color:#dbe7f1;font-size:.93rem;line-height:1.4}
+.um-body ol li::before{content:counter(k);width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.um-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 12px;color:#9fb5c8;font-size:.9rem}
+.um-nav button{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer}
+.um-nav button:hover{border-color:var(--c)}
+.um-body .add{width:100%;justify-content:center}
+@media(max-width:640px){.um .pmc{grid-template-columns:1fr}.um-img img{min-height:0;aspect-ratio:1;max-height:46vh}.um-body{padding:18px}.um-body h3{font-size:1.35rem}}
+
 /* CART */
 .overlay{position:fixed;inset:0;background:rgba(4,14,26,.55);opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -491,7 +512,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 
 <a class="wa-float" href="https://wa.me/526121500792?text=Hola%20Gran%20Marinero%2C%20quiero%20informes" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
-<div class="overlay" id="overlay" onclick="closeCart();closeProd()"></div>
+<div class="overlay" id="overlay" onclick="closeCart();closeProd();closeUse()"></div>
+<div class="pm um" id="um" role="dialog" aria-modal="true"><button class="pm-x" onclick="closeUse()" aria-label="Cerrar">×</button><div id="umc" class="pmc"></div></div>
 <div class="pm" id="pm" role="dialog" aria-modal="true"><button class="pm-x" onclick="closeProd()" aria-label="Cerrar">×</button><div id="pmc" class="pmc"></div></div>
 <aside class="drawer" id="drawer" aria-label="Carrito">
   <div class="dh"><h3>Tu pedido</h3><button onclick="closeCart()" aria-label="Cerrar">×</button></div>
@@ -599,6 +621,75 @@ const PURE = [
   {id:"costal", ic:"🧺", name:{es:"Costales de sal de Colima",en:"Colima salt sacks"}, desc:{es:"Para restaurantes, negocios o quien la usa en cantidad.",en:"For restaurants, businesses or anyone who uses it in bulk."}, sizes:[["10 kg",600],["25 kg",950],["50 kg",1400]]}
 ];
 
+const HOW = {
+ medusa:[
+  {es:["Corta mango, sandía, piña, pepino y jícama en cubos o bastones.","Exprime un poco de limón encima.","Espolvorea ½ cucharadita de Medusa por porción justo antes de servir."],
+   en:["Cut mango, watermelon, pineapple, cucumber and jicama into cubes or sticks.","Squeeze a little lime on top.","Sprinkle ½ teaspoon of Medusa per serving right before serving."]},
+  {es:["Cocina tu pescado o camarones como de costumbre, o prepara tu ceviche o aguachile.","Al emplatar, espolvorea una pizca de Medusa por encima.","Su color rubí y su toque ácido hacen que el platillo se vea y sepa diferente."],
+   en:["Cook your fish or shrimp as usual, or prepare your ceviche or aguachile.","When plating, sprinkle a pinch of Medusa on top.","Its ruby color and tart note make the dish look and taste different."]},
+  {es:["Mezcla hojas verdes con fresas o frutos rojos, queso de cabra y nueces.","Prepara una vinagreta con aceite de oliva, limón o naranja y un poco de miel.","Termina con una pizca de Medusa en lugar de sal común."],
+   en:["Toss greens with strawberries or berries, goat cheese and walnuts.","Whisk a vinaigrette with olive oil, lime or orange and a little honey.","Finish with a pinch of Medusa instead of regular salt."]},
+  {es:["Pon un poco de Medusa en un plato extendido.","Humedece el borde del vaso con un gajo de limón.","Gira el borde sobre la sal y sirve tu limonada, agua de jamaica o mocktail con hielo."],
+   en:["Spread a little Medusa on a flat plate.","Wet the rim of the glass with a lime wedge.","Roll the rim in the salt and pour your lemonade, hibiscus water or mocktail over ice."]},
+  {es:["Derrite chocolate oscuro o prepara fresas cubiertas.","Antes de que el chocolate endurezca, espolvorea unos cristales de Medusa.","Usa poca cantidad: solo buscas un contraste salado y floral."],
+   en:["Melt dark chocolate or make chocolate-dipped strawberries.","Before the chocolate sets, sprinkle a few Medusa crystals.","Use just a little: you want a salty, floral contrast."]}],
+ dragon:[
+  {es:["Saltea camarones en mantequilla con ajo picado de 2 a 3 minutos por lado.","Apaga el fuego y agrega un chorrito de limón.","Espolvorea Dragón de Mar al final para conservar su aroma cítrico."],
+   en:["Sauté shrimp in butter with minced garlic for 2–3 minutes per side.","Turn off the heat and add a squeeze of lime.","Sprinkle Dragón de Mar at the end to keep its citrus aroma."]},
+  {es:["Unta el filete de dorado, robalo o salmón con aceite de oliva.","Ásalo a la parrilla de 3 a 4 minutos por lado.","Al servir, termina con Dragón de Mar y una rodaja de limón."],
+   en:["Brush the mahi-mahi, snook or salmon fillet with olive oil.","Grill 3–4 minutes per side.","When serving, finish with Dragón de Mar and a lime slice."]},
+  {es:["Pica pescado, camarón o callo de hacha en cubos y cúrelo con jugo de limón.","Agrega pepino, cebolla morada, cilantro y aguacate.","Sazona con Dragón de Mar en lugar de sal; resalta el limón sin opacarlo."],
+   en:["Dice fish, shrimp or scallops and cure in lime juice.","Add cucumber, red onion, cilantro and avocado.","Season with Dragón de Mar instead of salt; it lifts the lime without masking it."]},
+  {es:["Pasa un gajo de limón por el borde de la copa.","Escarcha con Dragón de Mar.","Sirve tu margarita, paloma o bebida tropical. Queda perfecta para bares y hoteles."],
+   en:["Run a lime wedge around the rim of the glass.","Rim it with Dragón de Mar.","Pour your margarita, paloma or tropical drink. Great for bars and hotels."]},
+  {es:["Acomoda pollo, espárragos y calabacitas en una charola con aceite de oliva.","Hornea a 200 °C hasta que el pollo esté dorado y cocido.","Sazona con Dragón de Mar antes y un poco más al salir del horno."],
+   en:["Place chicken, asparagus and zucchini on a tray with olive oil.","Roast at 400 °F (200 °C) until the chicken is golden and cooked through.","Season with Dragón de Mar before, and a little more when it comes out."]}],
+ coral:[
+  {es:["Machaca aguacate con cebolla, cilantro, jitomate y limón.","Mezcla ½ cucharadita de Coral de Fuego y espolvorea un poco más encima.","Sirve con totopos: el chapulín le da un toque crujiente."],
+   en:["Mash avocado with onion, cilantro, tomato and lime.","Mix in ½ teaspoon of Coral de Fuego and sprinkle a little more on top.","Serve with chips: the grasshopper adds a crunchy touch."]},
+  {es:["Escarcha el vaso con limón y Coral de Fuego.","Licúa sandía con hielo y agrega mezcal o whisky.","Sirve con un gajo de naranja o sandía espolvoreado con la sal."],
+   en:["Rim the glass with lime and Coral de Fuego.","Blend watermelon with ice and add mezcal or whisky.","Serve with an orange or watermelon wedge dusted with the salt."]},
+  {es:["Prepara tus esquites o elotes con mantequilla, mayonesa y queso.","Exprime limón.","Termina con Coral de Fuego en lugar de chile en polvo."],
+   en:["Make your esquites or elotes with butter, mayo and cheese.","Squeeze lime over them.","Finish with Coral de Fuego instead of chili powder."]},
+  {es:["Asa tu arrachera, rib eye o costillas al término que prefieras.","Deja reposar la carne unos minutos.","Rebana y espolvorea Coral de Fuego como toque final, o sobre los tacos ya servidos."],
+   en:["Grill your skirt steak, rib eye or ribs to your liking.","Let the meat rest a few minutes.","Slice and sprinkle Coral de Fuego as a finishing touch, or over the tacos once served."]},
+  {es:["Corta mango, piña, sandía y pepino.","Agrega limón y, si quieres, un poco de chamoy.","Espolvorea Coral de Fuego para una botana fresca con sabor mexicano."],
+   en:["Cut mango, pineapple, watermelon and cucumber.","Add lime and, if you like, a little chamoy.","Sprinkle Coral de Fuego for a fresh snack with Mexican flavor."]}],
+ pezdiablo:[
+  {es:["Abre camarones crudos en mariposa y cúbrelos con jugo de limón.","Licúa limón, chile y un poco de Pez Diablo para la salsa.","Sirve con pepino y cebolla morada, y termina con otra pizca de Pez Diablo."],
+   en:["Butterfly raw shrimp and cover with lime juice.","Blend lime, chile and a little Pez Diablo for the sauce.","Serve with cucumber and red onion, and finish with another pinch of Pez Diablo."]},
+  {es:["Pica dorado y callo de hacha en cubos y cúrelos en limón.","Agrega cilantro, cebolla morada y pepino.","Sazona con Pez Diablo poco a poco hasta el picor que te guste."],
+   en:["Dice mahi-mahi and scallops and cure them in lime.","Add cilantro, red onion and cucumber.","Season with Pez Diablo little by little to your preferred heat."]},
+  {es:["Ensarta camarones en brochetas y barnízalos con mantequilla, ajo y limón.","Ásalos al carbón 2 minutos por lado.","Espolvorea Pez Diablo al retirarlos del fuego."],
+   en:["Skewer shrimp and brush with butter, garlic and lime.","Grill over charcoal for 2 minutes per side.","Sprinkle Pez Diablo as they come off the heat."]},
+  {es:["Escarcha el tarro con limón y Pez Diablo.","Agrega hielo, jugo de limón, salsas y clamato.","Completa con cerveza fría y una pizca más encima."],
+   en:["Rim the mug with lime and Pez Diablo.","Add ice, lime juice, sauces and clamato.","Top with cold beer and one more pinch on top."]},
+  {es:["Asa el corte, la arrachera o las costillas.","Rebana o arma los tacos con cebolla y cilantro.","Termina con Pez Diablo para darles un picor limpio que se quita rápido."],
+   en:["Grill the steak, skirt steak or ribs.","Slice it or build tacos with onion and cilantro.","Finish with Pez Diablo for a clean heat that fades fast."]}],
+ cthulhu:[
+  {es:["Unta el pollo con aceite de oliva o mantequilla.","Sazónalo por todos lados con Cthulhu y agrega rodajas de limón.","Hornea a 200 °C hasta que esté dorado (unos 35 a 45 minutos en piezas)."],
+   en:["Rub the chicken with olive oil or butter.","Season all over with Cthulhu and add lemon slices.","Roast at 400 °F (200 °C) until golden (about 35–45 minutes for pieces)."]},
+  {es:["Asa salmón, dorado, robalo o camarones con un poco de aceite.","Cocínalos sin sal.","Al terminar, espolvorea Cthulhu para que las hierbas conserven su aroma."],
+   en:["Grill salmon, mahi-mahi, snook or shrimp with a little oil.","Cook them without salt.","When done, sprinkle Cthulhu so the herbs keep their aroma."]},
+  {es:["Corta papas cambray, zanahorias, espárragos o champiñones.","Mézclalos con aceite de oliva y Cthulhu.","Hornea a 200 °C de 25 a 35 minutos, moviendo a la mitad."],
+   en:["Cut baby potatoes, carrots, asparagus or mushrooms.","Toss with olive oil and Cthulhu.","Roast at 400 °F (200 °C) for 25–35 minutes, stirring halfway."]},
+  {es:["Saca el corte del refrigerador 20 minutos antes.","Sazona con Cthulhu por ambos lados.","Ásalo al término que prefieras y deja reposar antes de rebanar."],
+   en:["Take the steak out of the fridge 20 minutes before cooking.","Season both sides with Cthulhu.","Grill to your liking and let it rest before slicing."]},
+  {es:["Sirve aceite de oliva en un plato pequeño.","Espolvorea Cthulhu encima.","Acompaña con focaccia, pan rústico o tostadas para tus tablas y entradas."],
+   en:["Pour olive oil into a small dish.","Sprinkle Cthulhu on top.","Serve with focaccia, rustic bread or toast for boards and starters."]}],
+ vaquita:[
+  {es:["Unta las costillas con un poco de aceite de oliva.","Sazona generosamente con Vaquita Marina por ambos lados.","Cocina al horno, ahumadas o a la parrilla a fuego bajo hasta que estén suaves."],
+   en:["Rub the ribs with a little olive oil.","Season generously with Vaquita Marina on both sides.","Bake, smoke or grill low and slow until tender."]},
+  {es:["Sazona el rib eye, New York, arrachera o sirloin con Vaquita Marina.","Deja reposar 10 minutos antes de asar.","Ásalo a fuego alto al término que prefieras."],
+   en:["Season the rib eye, New York, skirt steak or sirloin with Vaquita Marina.","Let it sit 10 minutes before grilling.","Grill over high heat to your liking."]},
+  {es:["Unta pechugas, muslos o alitas con aceite.","Sazona con Vaquita Marina.","Hornea o asa hasta que estén cocidos y con una costra dorada."],
+   en:["Brush breasts, thighs or wings with oil.","Season with Vaquita Marina.","Roast or grill until cooked through with a golden crust."]},
+  {es:["Mezcla 1 cucharadita de Vaquita Marina por cada 500 g de carne molida.","Forma las hamburguesas sin apretar demasiado.","Ásalas y arma con tus ingredientes favoritos."],
+   en:["Mix 1 teaspoon of Vaquita Marina per 1 lb (500 g) of ground beef.","Shape the patties without pressing too hard.","Grill and build with your favorite toppings."]},
+  {es:["Corta papas cambray, champiñones y zanahorias.","Mézclalos con aceite y Vaquita Marina.","Hornea o asa hasta que estén dorados."],
+   en:["Cut baby potatoes, mushrooms and carrots.","Toss with oil and Vaquita Marina.","Roast or grill until golden."]}]
+};
+
 // ---------- idioma ----------
 let LANG="es";
 try{ LANG = localStorage.getItem("gm_lang") || ((navigator.language||"").toLowerCase().startsWith("en")?"en":"es"); }catch(e){}
@@ -607,7 +698,7 @@ const T = (es,en) => LANG==="en"?en:es;
 const EN = {"Nosotros": "About", "Sazonadores": "Seasonings", "Sal pura": "Sea salt", "Recetas": "Recipes", "Envíos": "Shipping", "🛒 Carrito": "🛒 Cart", "Sumérgete a un mar de sabores": "Dive into a sea of flavors", "Seis sazonadores artesanales hechos con sal de mar, para mariscos, carnes, fruta y cócteles.": "Six handcrafted sea salt seasonings for seafood, meat, fruit and cocktails.", "Ver sabores →": "See flavors →", "Cómo usarlas": "How to use them", "Artesanal": "Handcrafted", "Ingredientes naturales": "Natural ingredients", "Envíos a todo México": "Shipping across Mexico", "Sabor con alma del mar": "Flavor with a sea soul", "Una tripulación de sabores": "A crew of flavors", "Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.": "Every Gran Marinero jar has its own sea character: a jellyfish, a sea dragon, a coral, a devil fish, Cthulhu and a vaquita porpoise; all start with sea salt, blended with real Mexican ingredients.", "Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.": "Use them on ceviche, aguachile, steaks and fruit, or to rim your mezcal or michelada. One pinch and the dish tastes different.", "sabores únicos": "unique flavors", "Verlos →": "See them →", "artesanal, hecho a mano": "handcrafted", "Ver recetas →": "See recipes →", "estados con envío": "states we ship to", "Ver envíos →": "See shipping →", "Entrega local →": "Local delivery →", "Tienda": "Shop", "Elige tu sazonador": "Choose your seasoning", "Toca un sabor para ver tamaños, precio y cómo usarlo.": "Tap a flavor to see sizes, price and how to use it.", "Todos": "All", "Picantes": "Spicy", "Para mariscos": "For seafood", "Para carnes": "For meat", "Para bebidas": "For drinks", "Del mar a tu cocina": "From the sea to your kitchen", "Sal pura de mar": "Pure sea salt", "Sal de mar sin mezclas. Hay presentaciones para tu casa y costales para restaurantes y negocios.": "Unblended sea salt, in sizes for your home and bulk sacks for restaurants and businesses.", "Ideas para tu cocina": "Ideas for your kitchen", "5 formas de disfrutar cada sabor": "5 ways to enjoy each flavor", "Elige un sabor y te damos ideas para usarlo.": "Pick a flavor and we'll give you ideas to use it.", "Envíos y pagos": "Shipping & payment", "Llega a todo México": "We ship across Mexico", "Enviamos tus sazonadores por paquetería a todo el país, o te los entregamos en persona si estás en la zona.": "We ship your seasonings anywhere in the country, or deliver in person if you're in the area.", "Envío nacional": "Nationwide shipping", "Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.": "Courier to any state. We'll send your tracking number on WhatsApp.", "Entrega local": "Local delivery", "Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.": "Home delivery or a meeting point. We'll set the day and time with you.", "Pago en línea": "Pay online", "Paga con tarjeta de crédito o débito de forma segura.": "Pay securely with a credit or debit card.", "Pedido por WhatsApp": "Order via WhatsApp", "Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.": "Fill your cart and send us your order. Pay by bank transfer or cash on delivery.", "Preguntas": "Questions", "Preguntas frecuentes": "FAQ", "¿Cuánto tarda mi pedido?": "How long does my order take?", "Los sabores en existencia salen en 1 a 2 días hábiles. Las sales de cítricos, jamaica y chapulín se hacen sobre pedido y tardan 3 días en prepararse. La paquetería tarda de 2 a 5 días hábiles más, según tu ciudad.": "In-stock flavors ship in 1–2 business days. Citrus, hibiscus and grasshopper salts are made to order and take 3 days. Courier delivery takes another 2–5 business days depending on your city.", "¿Cuánto cuesta el envío?": "How much is shipping?", "Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.": "It depends on your zip code and order size. We'll confirm it on WhatsApp before shipping.", "¿Pican mucho?": "Are they spicy?", "Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.": "Only Pez Diablo (chiltepin) and Coral de Fuego (grasshopper with chile) are spicy. Medusa, Dragón de Mar, Cthulhu and Vaquita Marina are not.", "¿Venden por mayoreo o a restaurantes?": "Do you sell wholesale or to restaurants?", "Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.": "Yes. We have 10, 25 and 50 kg sacks of Colima salt, and special seasoning prices for restaurants, bars and stores. Message us on WhatsApp.", "¿Cuánto duran?": "How long do they last?", "Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.": "Keep them tightly closed in a cool, dry place, away from moisture and direct sunlight. That way they keep their flavor and aroma for months.", "Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.": "Dive into a sea of flavors. Artisan salts and seasonings made in Cabo San Lucas, Baja California Sur.", "Contacto": "Contact", "Hechas en Cabo San Lucas, Baja California Sur": "Made in Cabo San Lucas, Baja California Sur", "© 2026 Gran Marinero · Todos los derechos reservados": "© 2026 Gran Marinero · All rights reserved", "Tu pedido": "Your order", "¿Cómo lo quieres recibir?": "How would you like to receive it?", "📦 Envío nacional": "📦 Nationwide shipping", "Paquetería": "Courier", "🛵 Entrega local": "🛵 Local delivery", "En la zona": "In the area", "Nombre": "Name", "Ciudad y código postal": "City and zip code", "Dirección o punto de entrega": "Address or meeting point", "El costo de envío se confirma según tu código postal.": "Shipping cost is confirmed based on your zip code.", "💳 Pagar en línea": "💳 Pay online", "💬 Pedir por WhatsApp": "💬 Order via WhatsApp", "Cerrar": "Close", "Carrito": "Cart", "Tu nombre": "Your name", "Ej. Cabo San Lucas, BCS 23450": "e.g. Cabo San Lucas, BCS 23450", "Calle, número, colonia": "Street, number, neighborhood", "Agregar": "Add"};
 const origText=new WeakMap();
 function translateStatic(){
-  const skip="script,style,#grid,#pure,#tabs,#recipe,#items,#pmc,#langBtn,#sub,.facts b";
+  const skip="script,style,#grid,#pure,#tabs,#recipe,#items,#pmc,#umc,#langBtn,#sub,.facts b";
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(skip)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n; while((n=w.nextNode())){ if(!origText.has(n)) origText.set(n,n.nodeValue); const o=origText.get(n),k=o.trim(); if(!k) continue;
     n.nodeValue = (LANG==="en"&&EN[k]) ? o.replace(k,EN[k]) : o; }
@@ -621,7 +712,8 @@ function translateStatic(){
 }
 function setLang(l){ LANG=l; try{localStorage.setItem("gm_lang",l)}catch(e){}
   translateStatic(); renderGrid(curF); renderPure(); renderCart(); renderTabs(curTab);
-  if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd); }
+  if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd);
+  if(curUse) document.getElementById("umc").innerHTML=useHTML(curUse[0],curUse[1]); }
 
 const money = n => "$" + n.toLocaleString("es-MX");
 const usd = n => "US$" + (n/TC).toFixed(2);
@@ -739,8 +831,28 @@ function renderTabs(id){
   const r=document.getElementById("recipe"); r.style.setProperty("--c",p.color);
   r.innerHTML=`<div class="rhead"><img src="${p.img}" alt="${p.char}"><div><div class="eyebrow" style="color:${p.color}">${p.char}</div><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
      <button class="btn add ${p.dark?'dark':''}" style="--c:${p.color}" onclick="addP('${p.id}')">${T("Agregar","Add")} · ${money(p.sizes[0][1])} <small class="usd">${usd(p.sizes[0][1])}</small></button></div></div>
-    <ul class="uses">${p.uses.map((u,i)=>`<li><img src="img/usos/${p.id}${i+1}.jpg" alt="${L(u[0])}" loading="lazy"><div><b>${L(u[0])}</b><span>${L(u[1])}</span></div></li>`).join("")}</ul>`;
+    <ul class="uses">${p.uses.map((u,i)=>`<li onclick="openUse('${p.id}',${i})" role="button" tabindex="0"><img src="img/usos/${p.id}${i+1}.jpg" alt="${L(u[0])}" loading="lazy"><div><b>${L(u[0])}</b><span>${L(u[1])}</span><em class="more">${T("Ver más","See more")} +</em></div></li>`).join("")}</ul>`;
 }
+
+
+let curUse=null;
+function useHTML(id,i){
+  const p=P.find(x=>x.id===id), u=p.uses[i], h=HOW[id][i];
+  return `<div class="um-img"><img src="img/usos/${id}${i+1}.jpg" alt="${L(u[0])}"></div>
+   <div class="um-body" style="--c:${p.color}">
+    <div class="char" style="color:${p.color}">${p.char} · ${L(p.name)}</div>
+    <h3>${L(u[0])}</h3><p>${L(u[1])}</p>
+    <h4>${T("Cómo prepararlo","How to make it")}</h4>
+    <ol>${L(h).map(x=>`<li>${x}</li>`).join("")}</ol>
+    <div class="um-nav"><button onclick="openUse('${id}',${(i+4)%5})" aria-label="${T("Anterior","Previous")}">←</button><span>${i+1} / 5</span><button onclick="openUse('${id}',${(i+1)%5})" aria-label="${T("Siguiente","Next")}">→</button></div>
+    <button class="btn add ${p.dark?'dark':''}" onclick="addP('${id}')">${T("Agregar","Add")} ${p.char} · ${money(p.sizes[0][1])} <small class="usd">${usd(p.sizes[0][1])}</small></button>
+   </div>`;
+}
+function openUse(id,i){ curUse=[id,i]; document.getElementById("umc").innerHTML=useHTML(id,i); document.getElementById("um").classList.add("on"); document.getElementById("overlay").classList.add("on"); }
+function closeUse(){ curUse=null; document.getElementById("um").classList.remove("on"); if(!document.getElementById("drawer").classList.contains("on")&&!document.getElementById("pm").classList.contains("on")) document.getElementById("overlay").classList.remove("on"); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){closeUse();closeProd();closeCart();}
+  if(curUse&&(e.key==="ArrowRight"||e.key==="ArrowLeft")) openUse(curUse[0],(curUse[1]+(e.key==="ArrowRight"?1:4))%5);
+  if(e.key==="Enter"&&e.target.matches&&e.target.matches(".uses li")) e.target.click(); });
 
 // burbujas
 const bb=document.getElementById("bubbles");
