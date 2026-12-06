@@ -166,29 +166,16 @@ button{color:inherit}
 .tabs button:hover{border-color:var(--c);color:var(--c)}
 .tabs button.on,.tabs button.on:hover{background:var(--c);color:#fff;border-color:var(--c)}
 .recipe{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:center;background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 40px rgba(7,26,46,.08)}
-.recipe img{border-radius:16px;aspect-ratio:1;object-fit:cover}
-.recipe h3{font-family:"Zilla Slab",serif;font-size:1.8rem}
-.recipe ol{list-style:none;counter-reset:n;margin-top:14px;display:grid;gap:12px}
-.recipe li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
-.recipe li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:'Big Shoulders Display'}
-.recipe li b{display:block}
-.recipe li span{color:var(--muted);font-size:.93rem}
+.recipe h3{font-family:"Zilla Slab",serif;font-size:1.8rem;line-height:1.1}
 @media(max-width:820px){
  #recetas{padding-top:40px}
  .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:18px -22px 14px;padding:4px 22px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  .tabs::-webkit-scrollbar{display:none}
  .tabs button{flex:none;scroll-snap-align:center;font-size:.92rem;padding:.5em 1em}
  .recipe{display:block;padding:16px;border-radius:18px;position:relative}
- .recipe>img{float:left;width:84px;height:84px;margin:0 14px 6px 0;border-radius:12px}
  .recipe .eyebrow{font-size:.8rem}
  .recipe h3{font-size:1.25rem;line-height:1.15;margin-bottom:4px}
- .recipe ol{clear:both;gap:8px;margin-top:10px}
- .recipe li{grid-template-columns:28px 1fr;gap:10px}
- .recipe li::before{width:26px;height:26px;font-size:.85rem}
- .recipe li b{font-size:.92rem}
- .recipe li span{font-size:.84rem;line-height:1.35}
- .recipe .add{width:100%!important;margin-top:14px!important;justify-content:center;padding:.75em 1em}
-}
+     }
 
 /* SHIPPING */
 .ship{background:var(--sea);color:#fff}
@@ -294,6 +281,39 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 @media(max-width:900px){.hero .wrap{padding-top:96px;padding-bottom:130px}.boat{width:72px;bottom:20%}.gulls{top:90px;left:6%;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.boat,.boat svg,.gulls,.hero .intro>*{animation:none;opacity:1}}
 
+
+/* BOTÓN DE IDIOMA */
+.lang-btn{position:fixed;left:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:2px solid var(--gold);border-radius:999px;padding:.55em 1.05em .55em .8em;font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .15s}
+.lang-btn:hover{transform:translateY(-2px)}
+.lang-btn span{font-size:1.2rem;line-height:1}.lang-btn i{font-style:normal}.lang-btn .s{display:none}
+.usd{display:block;font-size:.72em;font-weight:500;opacity:.7;letter-spacing:0;text-transform:none}
+.from .usd,.opt .usd,.recipe .add .usd,.tot .usd{display:inline;margin-left:4px}
+.tot .usd{font-size:.8rem}
+/* USOS CON FOTO */
+.recipe{display:block!important}
+.rhead{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;margin-bottom:24px}
+.rhead>img{width:100%;border-radius:16px;aspect-ratio:1;object-fit:cover}
+.rhead p{color:var(--muted);margin:6px 0 14px}
+.rhead .add{width:auto}
+.uses{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.uses li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:var(--cream);border-radius:14px;padding:10px;border:1px solid var(--sand);transition:transform .2s,border-color .2s}
+.uses li:hover{transform:translateY(-3px);border-color:var(--c)}
+.uses li img{width:92px;height:92px;border-radius:10px;object-fit:cover}
+.uses li b{display:block;color:var(--navy);font-size:.98rem;margin-bottom:2px}
+.uses li span{color:var(--muted);font-size:.88rem;line-height:1.4}
+.uses li:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:820px){
+ .rhead{grid-template-columns:84px 1fr;gap:14px;margin-bottom:14px;align-items:start}
+ .rhead>img{width:84px;height:84px;border-radius:12px}
+ .rhead p{font-size:.85rem;margin:4px 0 10px}
+ .rhead .add{width:100%;justify-content:center;padding:.65em 1em;font-size:.95rem}
+ .uses{grid-template-columns:1fr;gap:8px}
+ .uses li{grid-template-columns:72px 1fr;gap:10px;padding:8px}
+ .uses li img{width:72px;height:72px}
+ .uses li b{font-size:.9rem}.uses li span{font-size:.8rem}
+ .lang-btn{left:14px;bottom:16px;font-size:.9rem;padding:.45em .8em .45em .6em;gap:6px}.lang-btn .l{display:none}.lang-btn .s{display:inline}
+}
+
 /* CART */
 .overlay{position:fixed;inset:0;background:rgba(4,14,26,.55);opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -367,7 +387,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
     <div>
       <div class="eyebrow">Sabor con alma del mar</div>
       <h2>Una tripulación de sabores</h2><div class="anchor-div"><span>⚓</span></div>
-      <p class="lead">Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina. Todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.</p>
+      <p class="lead">Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.</p>
       <p class="lead" style="margin-top:12px">Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.</p>
       <div class="facts"><a class="fact" href="#tienda" style="--d:0.0s"><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="6" width="22" height="7" rx="2"/><path d="M15 13h18l3 6v19a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V19z"/><path d="M12 24h24M12 34h24"/></svg></span><b data-n="6">0</b><small>sabores únicos</small><em>Verlos →</em></a><a class="fact" href="#recetas" style="--d:0.12s"><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40c9 0 14-6 14-14V12M24 40c-9 0-14-6-14-14V12"/><path d="M24 40V18M17 26l7-8 7 8"/><circle cx="24" cy="10" r="3"/></svg></span><b data-n="100" data-s="%">0%</b><small>artesanal, hecho a mano</small><em>Ver recetas →</em></a><a class="fact" href="#envios" style="--d:0.24s"><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h24v20H4zM28 20h9l7 7v5H28z"/><circle cx="12" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg></span><b data-n="32">0</b><small>estados con envío</small><em>Ver envíos →</em></a><a class="fact" href="#envios" style="--d:0.36s"><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44s14-12 14-24a14 14 0 0 0-28 0c0 12 14 24 14 24z"/><path d="M18 20l4-5 3 4 2-2 4 3"/></svg></span><b>BCS</b><small>Baja California Sur</small><em>Entrega local →</em></a></div>
     </div>
@@ -442,7 +462,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
     <details><summary>¿Cuánto cuesta el envío?</summary><p>Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.</p></details>
     <details><summary>¿Pican mucho?</summary><p>Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.</p></details>
     <details><summary>¿Venden por mayoreo o a restaurantes?</summary><p>Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.</p></details>
-    <details><summary>¿Cuánto duran?</summary><p>Si los guardas bien cerrados y en un lugar seco, conservan su sabor por meses. Es sal, así que no se echa a perder.</p></details>
+    <details><summary>¿Cuánto duran?</summary><p>Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.</p></details>
   </div>
 </section>
 
@@ -451,12 +471,13 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
   <div class="wrap">
     <div>
       <img src="img/logo-full.png" alt="Gran Marinero">
-      <p>Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Baja California Sur.</p>
+      <p>Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.</p>
     </div>
     <div>
       <h4>Contacto</h4>
       <p><a href="https://wa.me/526121500792" target="_blank" rel="noopener">WhatsApp: 612 150 0792</a></p>
       <p>Envíos a todo México</p>
+      <p>Hechas en Cabo San Lucas, Baja California Sur</p>
     </div>
     <div>
       <h4>Tienda</h4>
@@ -483,7 +504,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
         <button data-d="local"><b>🛵 Entrega local</b>En la zona</button>
       </div>
       <label for="fname">Nombre</label><input id="fname" placeholder="Tu nombre">
-      <label for="fcity">Ciudad y código postal</label><input id="fcity" placeholder="Ej. La Paz, BCS 23000">
+      <label for="fcity">Ciudad y código postal</label><input id="fcity" placeholder="Ej. Cabo San Lucas, BCS 23450">
       <label for="faddr">Dirección o punto de entrega</label><textarea id="faddr" rows="2" placeholder="Calle, número, colonia"></textarea>
     </div>
   </div>
@@ -496,71 +517,147 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
   </div>
 </aside>
 <div class="toast" id="toast"></div>
+<button id="langBtn" class="lang-btn" onclick="setLang(LANG==='en'?'es':'en')" aria-label="Idioma / Language"><span>🇺🇸</span>English</button>
 
 <script>
 const WA = "526121500792";
 // Cuando tengan su liga de cobro (Mercado Pago / Stripe), pégala aquí:
 const PAGO_LINK = "";
+const TC = 18; // pesos por dólar
 
 const P = [
-  {id:"medusa", char:"Medusa Gran Roja", name:"Sal con extracto de jamaica", color:"#c0254a", img:"img/medusa.jpg", heat:0, order:true, tags:["mariscos","bebidas"],
-   desc:"Sal color rubí con flor de jamaica. Es ácida y floral, y sirve para escarchar cócteles y para darle vida a ceviches y camarones.",
-   sizes:[["60 g",100],["250 g",300]],
-   uses:[["Escarcha de cócteles","Margaritas, palomas y micheladas con borde rojo."],["Ceviches y aguachiles","Una pizca al final le da color y acidez."],["Fruta fresca","Sobre mango, pepino, jícama o sandía."],["Camarones al ajillo","Espolvoréala justo antes de servir."],["Mezcal","Úsala como sal para acompañar el mezcal con naranja."]]},
-  {id:"dragon", char:"Dragón de Mar", name:"Sal de cítricos", color:"#e0a91c", dark:true, img:"img/dragon.jpg", heat:0, order:true, tags:["mariscos","bebidas"],
-   desc:"Sal con ralladura de limón y naranja. Fresca y brillante, va muy bien con pescados, ensaladas y bebidas.",
-   sizes:[["60 g",100],["250 g",350]],
-   uses:[["Pescado a la parrilla","Dorado, robalo o salmón con un toque cítrico."],["Ensaladas","En lugar de sal común, sobre hojas verdes y aguacate."],["Tequila y mezcal","Una escarcha más aromática que la sal sola."],["Mariscos","Ostiones, almejas y tostadas de atún."],["Postres","Sobre chocolate amargo o caramelo."]]},
-  {id:"coral", char:"Coral de Fuego", name:"Sal con chapulín, ajo y chile", color:"#d1442f", img:"img/coral.jpg", heat:2, order:true, tags:["picante","carnes","bebidas"],
-   desc:"Sal con chapulín tostado, ajo y chile. Tiene un sabor ahumado y algo crujiente, muy oaxaqueño, con picor medio.",
-   sizes:[["60 g",100],["250 g",350]],
-   uses:[["Mezcal con naranja","El clásico: gajo de naranja con sal de chapulín."],["Guacamole","Un toque crujiente y ahumado encima."],["Tacos y quesadillas","Sobre carne asada o queso fundido."],["Elotes y esquites","En lugar del chile en polvo."],["Cortes","Para terminar arrachera o picaña."]]},
-  {id:"pezdiablo", char:"Pez Diablo", name:"Sal con chile chiltepín", color:"#e2382a", img:"img/pezdiablo.jpg", heat:3, order:false, tags:["picante","mariscos","bebidas"],
-   desc:"El picante artesanal de Baja. Sal con chiltepín, que pica fuerte y se quita rápido. Ideal para ceviches y aguachiles.",
-   sizes:[["60 g",100]],
-   uses:[["Aguachile","Camarón, limón, pepino y Pez Diablo."],["Ceviche","Ajusta el picante a tu gusto."],["Fruta con limón","Mango, piña y pepino con un buen picor."],["Cerveza preparada","Escarcha la orilla del tarro."],["Palomitas y botanas","Cacahuates, papitas y palomitas."]]},
-  {id:"cthulhu", char:"Cthulhu", name:"Sal con mezcla de hierbas finas", color:"#3ea86a", img:"img/cthulhu.jpg", heat:0, order:false, tags:["carnes","mariscos"],
-   desc:"Sal con hierbas finas. Tiene un aroma herbal y fresco que le queda bien a casi todo, desde pollo hasta pan con aceite de oliva.",
-   sizes:[["60 g",100],["250 g",250]],
-   uses:[["Pollo a las finas hierbas","Pechugas o muslos al horno con mantequilla y limón."],["Pescados y mariscos","Salmón, dorado o camarón a la parrilla."],["Papas y vegetales","Papas cambray, espárragos o calabacitas al horno."],["Cortes a la parrilla","Rib eye, New York y chuletas."],["Pan y aceite de oliva","Sobre focaccia o tostadas para botanear."]]},
-  {id:"vaquita", char:"Vaquita Marina", name:"Sazonador para carnes", color:"#f06a1f", img:"img/vaquita.jpg", heat:1, order:false, tags:["carnes"],
-   desc:"Mezcla de sal y especias para la parrilla. Le da sabor a cada corte, de la arrachera a las costillas.",
-   sizes:[["60 g",100],["250 g",250]],
-   uses:[["Carne asada","Arrachera, diezmillo o rib eye directo al carbón."],["Hamburguesas","Mézclala con la carne molida."],["Costillas","Úsala de base para costillas al horno."],["Pollo asado","Con un chorrito de aceite antes de asar."],["Verduras a la parrilla","Cebollitas, nopales y elotes."]]}
+  {id:"medusa", char:"Medusa Gran Roja", color:"#c0254a", img:"img/medusa.jpg", heat:0, order:true, tags:["mariscos","bebidas"],
+   name:{es:"Sal con extracto de jamaica",en:"Hibiscus-infused salt"},
+   desc:{es:"Sal color rubí con flor de jamaica. Es ácida y floral, y sirve para escarchar bebidas y para darle vida a frutas, mariscos y postres.",
+         en:"Ruby-red salt with hibiscus flower. Tart and floral, perfect for rimming drinks and brightening fruit, seafood and desserts."},
+   sizes:[["60 g",130],["250 g",300]],
+   uses:[
+    [{es:"Frutas frescas",en:"Fresh fruit"},{es:"Espolvoréala sobre mango, sandía, piña, pepino y jícama. Aporta un contraste entre lo dulce, lo ácido y lo salado.",en:"Sprinkle over mango, watermelon, pineapple, cucumber and jicama for a sweet, tart and salty contrast."}],
+    [{es:"Pescados y mariscos",en:"Fish and seafood"},{es:"Úsala como toque final en pescado a la parrilla, camarones, ceviches y aguachiles para darles un matiz diferente.",en:"Use it as a finishing touch on grilled fish, shrimp, ceviche and aguachile for a different twist."}],
+    [{es:"Ensaladas gourmet",en:"Gourmet salads"},{es:"Combina muy bien con ensaladas de frutos rojos, queso de cabra, nueces y vinagretas cítricas.",en:"Pairs beautifully with berry salads, goat cheese, walnuts and citrus vinaigrettes."}],
+    [{es:"Bebidas refrescantes",en:"Refreshing drinks"},{es:"Decora el borde de limonadas, aguas de jamaica, bebidas de frutos rojos y mocktails.",en:"Rim glasses of lemonade, hibiscus water, berry drinks and mocktails."}],
+    [{es:"Postres y chocolate",en:"Desserts and chocolate"},{es:"Prueba una pizca sobre fresas, chocolate oscuro, trufas o postres con frutos rojos. El contraste es delicioso.",en:"Try a pinch on strawberries, dark chocolate, truffles or berry desserts. The contrast is delicious."}]]},
+  {id:"dragon", char:"Dragón de Mar", color:"#e0a91c", dark:true, img:"img/dragon.jpg", heat:0, order:true, tags:["mariscos","bebidas"],
+   name:{es:"Sal de cítricos",en:"Citrus salt"},
+   desc:{es:"Sal con ralladura de limón y naranja. Fresca y aromática, va muy bien con mariscos, pescados, pollo y coctelería.",
+         en:"Sea salt with lime and orange zest. Fresh and aromatic, great with seafood, fish, chicken and cocktails."},
+   sizes:[["60 g",130],["250 g",350]],
+   uses:[
+    [{es:"Camarones al ajo y mantequilla",en:"Garlic butter shrimp"},{es:"Espolvoréala al terminar. Su frescura combina con la mantequilla, el ajo y el sabor natural del camarón.",en:"Sprinkle at the end. Its freshness pairs with the butter, garlic and natural shrimp flavor."}],
+    [{es:"Pescados a la parrilla",en:"Grilled fish"},{es:"Ideal para dorado, robalo o salmón. Úsala como acabado después de cocinar para resaltar el sabor y dar un toque fresco.",en:"Ideal for mahi-mahi, snook or salmon. Use it as a finish after cooking for a fresh lift."}],
+    [{es:"Ceviches y aguachiles",en:"Ceviche and aguachile"},{es:"En ceviches de pescado, camarón o callo de hacha. Sus notas cítricas complementan el limón y los ingredientes frescos.",en:"Add to fish, shrimp or scallop ceviche. Its citrus notes complement lime and fresh ingredients."}],
+    [{es:"Margaritas y coctelería",en:"Margaritas and cocktails"},{es:"Escarcha margaritas, palomas y bebidas tropicales. Una presentación diferente para bares y hoteles.",en:"Rim margaritas, palomas and tropical drinks. A standout presentation for bars and hotels."}],
+    [{es:"Pollo y vegetales al horno",en:"Roasted chicken and veggies"},{es:"Sazona pollo, espárragos, calabacitas y vegetales asados con un perfil fresco que equilibra la parrilla.",en:"Season chicken, asparagus, zucchini and roasted veggies with a fresh, balancing note."}]]},
+  {id:"coral", char:"Coral de Fuego", color:"#d1442f", img:"img/coral.jpg", heat:1, order:true, tags:["picante","carnes","bebidas"],
+   name:{es:"Sal con chapulín, ajo y chile",en:"Grasshopper, garlic & chile salt"},
+   desc:{es:"Sal con chapulín tostado, ajo y chile. Sabor tostado y crujiente, con carácter muy mexicano.",
+         en:"Salt with toasted grasshopper (chapulín), garlic and chile. Toasty, crunchy and proudly Mexican."},
+   sizes:[["60 g",130],["250 g",350]],
+   uses:[
+    [{es:"Guacamole estilo mexicano",en:"Mexican-style guacamole"},{es:"Incorpórala al guacamole o úsala como acabado con totopos, aguacate, cilantro y limón.",en:"Mix it into guacamole or finish it with chips, avocado, cilantro and lime."}],
+    [{es:"Coctelería con sandía y mezcal",en:"Watermelon & mezcal cocktails"},{es:"Escarcha mezcalitas de sandía, whisky con sandía o cócteles de frutos tropicales. Un contraste salino y distinto.",en:"Rim watermelon mezcalitas, whisky with watermelon or tropical fruit cocktails for a bold salty contrast."}],
+    [{es:"Esquites y elotes gourmet",en:"Gourmet esquites and elotes"},{es:"Sobre esquites con mantequilla, limón y queso. Lleva un clásico mexicano a otro nivel.",en:"Sprinkle over corn with butter, lime and cheese. A Mexican classic, taken up a notch."}],
+    [{es:"Cortes de carne y tacos",en:"Steaks and tacos"},{es:"Toque final sobre arrachera, rib eye, costillas o tacos de carne asada. Aporta un perfil tostado y muy particular.",en:"A finishing touch on skirt steak, rib eye, ribs or carne asada tacos, with a unique toasty profile."}],
+    [{es:"Frutas tropicales",en:"Tropical fruit"},{es:"Con mango, piña, sandía y pepino. Para entradas frescas y botanas con identidad mexicana.",en:"With mango, pineapple, watermelon and cucumber, for fresh starters and snacks with Mexican flair."}]]},
+  {id:"pezdiablo", char:"Pez Diablo", color:"#e2382a", img:"img/pezdiablo.jpg", heat:2, order:false, tags:["picante","mariscos","bebidas","carnes"],
+   name:{es:"Sal con chile chiltepín",en:"Chiltepin chile salt"},
+   desc:{es:"El picante artesanal de Baja. Sal con chiltepín, que pica fuerte y se quita rápido. Ideal para aguachiles, ceviches y micheladas.",
+         en:"Baja's handcrafted heat. Salt with chiltepin chile: a sharp kick that fades fast. Ideal for aguachile, ceviche and micheladas."},
+   sizes:[["60 g",130]],
+   uses:[
+    [{es:"Aguachile rojo",en:"Red aguachile"},{es:"Potencia camarones frescos con limón, pepino, cebolla morada y salsa de chile. Un aguachile con carácter.",en:"Boost fresh shrimp with lime, cucumber, red onion and chile sauce for an aguachile with attitude."}],
+    [{es:"Ceviche de dorado y callo de hacha",en:"Mahi-mahi and scallop ceviche"},{es:"Agrégala como toque final. Combina con limón, cilantro, cebolla morada y productos frescos del mar.",en:"Add it as a final touch. Pairs with lime, cilantro, red onion and fresh seafood."}],
+    [{es:"Camarones al carbón",en:"Charcoal-grilled shrimp"},{es:"Sobre camarones asados con mantequilla, ajo y limón. El chiltepín realza los sabores del mar y las notas ahumadas.",en:"Over grilled shrimp with butter, garlic and lime. Chiltepin lifts the sea flavors and smoky notes."}],
+    [{es:"Micheladas y bebidas preparadas",en:"Micheladas and mixed drinks"},{es:"Escarcha micheladas, clamatos y cócteles cítricos para quien busca un toque picante.",en:"Rim micheladas, clamato drinks and citrus cocktails for a spicy kick."}],
+    [{es:"Cortes de carne y tacos",en:"Steaks and tacos"},{es:"Para terminar un corte a la parrilla, darle un giro a unos tacos de arrachera o potenciar unas costillas asadas.",en:"Finish a grilled steak, give skirt-steak tacos a twist or boost grilled ribs."}]]},
+  {id:"cthulhu", char:"Cthulhu", color:"#3ea86a", img:"img/cthulhu.jpg", heat:0, order:false, tags:["carnes","mariscos"],
+   name:{es:"Sal con mezcla de hierbas finas",en:"Fine herbs salt"},
+   desc:{es:"Sal con hierbas finas. Aroma herbal y fresco que le queda bien a casi todo, desde pollo y pescado hasta pan con aceite de oliva.",
+         en:"Salt with a blend of fine herbs. Fresh, herbal and versatile, from chicken and fish to bread with olive oil."},
+   sizes:[["60 g",130],["250 g",250]],
+   uses:[
+    [{es:"Pollo a las finas hierbas",en:"Herb roasted chicken"},{es:"Sazona pechugas, muslos o pollo entero al horno. Combina con aceite de oliva, mantequilla y limón.",en:"Season breasts, thighs or a whole chicken. Great with olive oil, butter and lemon."}],
+    [{es:"Pescados y mariscos",en:"Fish and seafood"},{es:"Para salmón, dorado, robalo y camarones a la parrilla. Añádela al final para conservar su aroma.",en:"For grilled salmon, mahi-mahi, snook and shrimp. Add at the end to keep the aroma."}],
+    [{es:"Papas y vegetales rostizados",en:"Roasted potatoes and veggies"},{es:"Sobre papas cambray, zanahorias, espárragos, calabacitas o champiñones antes de hornear con aceite de oliva.",en:"Over baby potatoes, carrots, asparagus, zucchini or mushrooms before roasting with olive oil."}],
+    [{es:"Cortes de carne a la parrilla",en:"Grilled steaks"},{es:"Rib eye, New York, filetes y chuletas. Sus notas herbales dan un toque aromático a la carne asada.",en:"Rib eye, New York strip, fillets and chops. Herbal notes add an aromatic touch."}],
+    [{es:"Pan artesanal y aceite de oliva",en:"Artisan bread and olive oil"},{es:"Sobre focaccia, pan rústico o tostadas. Ideal para entradas, tablas de quesos y aperitivos.",en:"On focaccia, rustic bread or toast. Perfect for starters, cheese boards and appetizers."}]]},
+  {id:"vaquita", char:"Vaquita Marina", color:"#f06a1f", img:"img/vaquita.jpg", heat:0, order:false, tags:["carnes"],
+   name:{es:"Sazonador para carnes",en:"Meat seasoning"},
+   desc:{es:"Mezcla de sal y especias para la parrilla. Realza el carácter de cortes, pollo, cerdo, hamburguesas y vegetales.",
+         en:"A salt and spice blend made for the grill. Brings out the best in steaks, chicken, pork, burgers and veggies."},
+   sizes:[["60 g",130],["250 g",250]],
+   uses:[
+    [{es:"Costillas de cerdo",en:"Pork ribs"},{es:"Para costillitas al horno, ahumadas o a la parrilla. Combínalo con un poco de aceite de oliva antes de cocinar.",en:"For oven-baked, smoked or grilled ribs. Combine with a little olive oil before cooking."}],
+    [{es:"Cortes de carne a la parrilla",en:"Grilled steaks"},{es:"Rib eye, New York, arrachera y sirloin. Úsalo antes de llevar la carne al asador.",en:"Rib eye, New York strip, skirt steak and sirloin. Use it before the meat hits the grill."}],
+    [{es:"Pollo al horno o a la parrilla",en:"Roasted or grilled chicken"},{es:"Para pechugas, muslos y alitas. Ayuda a crear una costra llena de sabor.",en:"For breasts, thighs and wings. Helps build a flavorful crust."}],
+    [{es:"Hamburguesas gourmet",en:"Gourmet burgers"},{es:"Agrégalo directo a la carne molida antes de formar las hamburguesas.",en:"Mix it straight into the ground beef before shaping the patties."}],
+    [{es:"Papas y vegetales rostizados",en:"Roasted potatoes and veggies"},{es:"Papas cambray, champiñones, zanahorias y vegetales al horno o a la parrilla.",en:"Baby potatoes, mushrooms, carrots and veggies, roasted or grilled."}]]}
 ];
 const PURE = [
-  {id:"flor", ic:"💎", name:"Flor de sal", desc:"Los cristales más finos de la salina, crujientes y delicados. Úsala para terminar platillos.", sizes:[["250 g",120],["500 g",170],["1 kg",350]]},
-  {id:"cuyutlan", ic:"🌊", name:"Sal Marina Gourmet de Cuyutlán", desc:"Sal de mar tradicional de Colima, de sabor limpio. Sirve para la cocina de todos los días.", sizes:[["1 kg",220]]},
-  {id:"costal", ic:"🧺", name:"Costales de sal de Colima", desc:"Para restaurantes, negocios o quien la usa en cantidad.", sizes:[["10 kg",600],["25 kg",950],["50 kg",1400]]}
+  {id:"flor", ic:"💎", name:{es:"Flor de sal",en:"Fleur de sel"}, desc:{es:"Los cristales más finos de la salina, crujientes y delicados. Úsala para terminar platillos.",en:"The finest crystals from the salt flats, crisp and delicate. Use it to finish dishes."}, sizes:[["250 g",120],["500 g",170],["1 kg",350]]},
+  {id:"cuyutlan", ic:"🌊", name:{es:"Sal Marina Gourmet de Cuyutlán",en:"Cuyutlán Gourmet Sea Salt"}, desc:{es:"Sal de mar natural de Colima para cocinar y consumir todos los días: en tu mesa, guisos, sopas, carnes y ensaladas. Sabor limpio y natural.",en:"Natural sea salt from Colima for everyday cooking and eating: at the table, in stews, soups, meats and salads. Clean, natural flavor."}, sizes:[["1 kg",200]]},
+  {id:"costal", ic:"🧺", name:{es:"Costales de sal de Colima",en:"Colima salt sacks"}, desc:{es:"Para restaurantes, negocios o quien la usa en cantidad.",en:"For restaurants, businesses or anyone who uses it in bulk."}, sizes:[["10 kg",600],["25 kg",950],["50 kg",1400]]}
 ];
 
+// ---------- idioma ----------
+let LANG="es";
+try{ LANG = localStorage.getItem("gm_lang") || ((navigator.language||"").toLowerCase().startsWith("en")?"en":"es"); }catch(e){}
+const L = o => (o && typeof o==="object") ? (o[LANG]||o.es) : o;
+const T = (es,en) => LANG==="en"?en:es;
+const EN = {"Nosotros": "About", "Sazonadores": "Seasonings", "Sal pura": "Sea salt", "Recetas": "Recipes", "Envíos": "Shipping", "🛒 Carrito": "🛒 Cart", "Sumérgete a un mar de sabores": "Dive into a sea of flavors", "Seis sazonadores artesanales hechos con sal de mar, para mariscos, carnes, fruta y cócteles.": "Six handcrafted sea salt seasonings for seafood, meat, fruit and cocktails.", "Ver sabores →": "See flavors →", "Cómo usarlas": "How to use them", "Artesanal": "Handcrafted", "Ingredientes naturales": "Natural ingredients", "Envíos a todo México": "Shipping across Mexico", "Sabor con alma del mar": "Flavor with a sea soul", "Una tripulación de sabores": "A crew of flavors", "Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.": "Every Gran Marinero jar has its own sea character: a jellyfish, a sea dragon, a coral, a devil fish, Cthulhu and a vaquita porpoise; all start with sea salt, blended with real Mexican ingredients.", "Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.": "Use them on ceviche, aguachile, steaks and fruit, or to rim your mezcal or michelada. One pinch and the dish tastes different.", "sabores únicos": "unique flavors", "Verlos →": "See them →", "artesanal, hecho a mano": "handcrafted", "Ver recetas →": "See recipes →", "estados con envío": "states we ship to", "Ver envíos →": "See shipping →", "Entrega local →": "Local delivery →", "Tienda": "Shop", "Elige tu sazonador": "Choose your seasoning", "Toca un sabor para ver tamaños, precio y cómo usarlo.": "Tap a flavor to see sizes, price and how to use it.", "Todos": "All", "Picantes": "Spicy", "Para mariscos": "For seafood", "Para carnes": "For meat", "Para bebidas": "For drinks", "Del mar a tu cocina": "From the sea to your kitchen", "Sal pura de mar": "Pure sea salt", "Sal de mar sin mezclas. Hay presentaciones para tu casa y costales para restaurantes y negocios.": "Unblended sea salt, in sizes for your home and bulk sacks for restaurants and businesses.", "Ideas para tu cocina": "Ideas for your kitchen", "5 formas de disfrutar cada sabor": "5 ways to enjoy each flavor", "Elige un sabor y te damos ideas para usarlo.": "Pick a flavor and we'll give you ideas to use it.", "Envíos y pagos": "Shipping & payment", "Llega a todo México": "We ship across Mexico", "Enviamos tus sazonadores por paquetería a todo el país, o te los entregamos en persona si estás en la zona.": "We ship your seasonings anywhere in the country, or deliver in person if you're in the area.", "Envío nacional": "Nationwide shipping", "Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.": "Courier to any state. We'll send your tracking number on WhatsApp.", "Entrega local": "Local delivery", "Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.": "Home delivery or a meeting point. We'll set the day and time with you.", "Pago en línea": "Pay online", "Paga con tarjeta de crédito o débito de forma segura.": "Pay securely with a credit or debit card.", "Pedido por WhatsApp": "Order via WhatsApp", "Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.": "Fill your cart and send us your order. Pay by bank transfer or cash on delivery.", "Preguntas": "Questions", "Preguntas frecuentes": "FAQ", "¿Cuánto tarda mi pedido?": "How long does my order take?", "Los sabores en existencia salen en 1 a 2 días hábiles. Las sales de cítricos, jamaica y chapulín se hacen sobre pedido y tardan 3 días en prepararse. La paquetería tarda de 2 a 5 días hábiles más, según tu ciudad.": "In-stock flavors ship in 1–2 business days. Citrus, hibiscus and grasshopper salts are made to order and take 3 days. Courier delivery takes another 2–5 business days depending on your city.", "¿Cuánto cuesta el envío?": "How much is shipping?", "Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.": "It depends on your zip code and order size. We'll confirm it on WhatsApp before shipping.", "¿Pican mucho?": "Are they spicy?", "Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.": "Only Pez Diablo (chiltepin) and Coral de Fuego (grasshopper with chile) are spicy. Medusa, Dragón de Mar, Cthulhu and Vaquita Marina are not.", "¿Venden por mayoreo o a restaurantes?": "Do you sell wholesale or to restaurants?", "Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.": "Yes. We have 10, 25 and 50 kg sacks of Colima salt, and special seasoning prices for restaurants, bars and stores. Message us on WhatsApp.", "¿Cuánto duran?": "How long do they last?", "Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.": "Keep them tightly closed in a cool, dry place, away from moisture and direct sunlight. That way they keep their flavor and aroma for months.", "Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.": "Dive into a sea of flavors. Artisan salts and seasonings made in Cabo San Lucas, Baja California Sur.", "Contacto": "Contact", "Hechas en Cabo San Lucas, Baja California Sur": "Made in Cabo San Lucas, Baja California Sur", "© 2026 Gran Marinero · Todos los derechos reservados": "© 2026 Gran Marinero · All rights reserved", "Tu pedido": "Your order", "¿Cómo lo quieres recibir?": "How would you like to receive it?", "📦 Envío nacional": "📦 Nationwide shipping", "Paquetería": "Courier", "🛵 Entrega local": "🛵 Local delivery", "En la zona": "In the area", "Nombre": "Name", "Ciudad y código postal": "City and zip code", "Dirección o punto de entrega": "Address or meeting point", "El costo de envío se confirma según tu código postal.": "Shipping cost is confirmed based on your zip code.", "💳 Pagar en línea": "💳 Pay online", "💬 Pedir por WhatsApp": "💬 Order via WhatsApp", "Cerrar": "Close", "Carrito": "Cart", "Tu nombre": "Your name", "Ej. Cabo San Lucas, BCS 23450": "e.g. Cabo San Lucas, BCS 23450", "Calle, número, colonia": "Street, number, neighborhood", "Agregar": "Add"};
+const origText=new WeakMap();
+function translateStatic(){
+  const skip="script,style,#grid,#pure,#tabs,#recipe,#items,#pmc,#langBtn,#sub,.facts b";
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(skip)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n; while((n=w.nextNode())){ if(!origText.has(n)) origText.set(n,n.nodeValue); const o=origText.get(n),k=o.trim(); if(!k) continue;
+    n.nodeValue = (LANG==="en"&&EN[k]) ? o.replace(k,EN[k]) : o; }
+  document.querySelectorAll("[placeholder],[aria-label]").forEach(el=>{
+    ["placeholder","aria-label"].forEach(a=>{ if(!el.hasAttribute(a)) return; const d="data-es-"+a; if(!el.hasAttribute(d)) el.setAttribute(d,el.getAttribute(a));
+      const o=el.getAttribute(d); el.setAttribute(a,(LANG==="en"&&EN[o])?EN[o]:o); });
+  });
+  document.documentElement.lang=LANG;
+  document.title = T("Gran Marinero · Sales y sazonadores artesanales","Gran Marinero · Artisan sea salts & seasonings");
+  const b=document.getElementById("langBtn"); if(b) b.innerHTML = LANG==="en" ? '<span>🇲🇽</span><i class="l">Español</i><i class="s">ES</i>' : '<span>🇺🇸</span><i class="l">English</i><i class="s">EN</i>';
+}
+function setLang(l){ LANG=l; try{localStorage.setItem("gm_lang",l)}catch(e){}
+  translateStatic(); renderGrid(curF); renderPure(); renderCart(); renderTabs(curTab);
+  if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd); }
+
 const money = n => "$" + n.toLocaleString("es-MX");
+const usd = n => "US$" + (n/TC).toFixed(2);
+const both = n => `${money(n)} <small class="usd">${usd(n)}</small>`;
 let cart = [];
 try{ cart = JSON.parse(localStorage.getItem("gm_cart")||"[]") }catch(e){}
 const save = () => { try{localStorage.setItem("gm_cart",JSON.stringify(cart))}catch(e){} };
 const sel = {};
+function itemInfo(key){
+  const [id,i]=key.split("-"); const p=P.find(x=>x.id===id);
+  if(p){ const z=p.sizes[+i]; return z&&{name:p.char+" · "+L(p.name), nameEs:p.char+" · "+p.name.es, size:z[0], price:z[1], img:p.img}; }
+  const q=PURE.find(x=>x.id===id); if(q){ const z=q.sizes[+i]; return z&&{name:L(q.name), nameEs:q.name.es, size:z[0], price:z[1], img:null}; }
+  return null;
+}
+cart = cart.filter(c=>itemInfo(c.key));
 
 function renderGrid(f="all"){
   const g = document.getElementById("grid");
   g.innerHTML = P.filter(p=>f==="all"||p.tags.includes(f)).map(p=>`<a href="#${p.id}" class="mini" style="--c:${p.color}" onclick="openProd('${p.id}');return false">
       <div class="ph"><img src="${p.img}" alt="${p.char}">
-        <span class="chip" style="background:${p.color}">${p.heat? "🌶".repeat(p.heat):"Sin picante"}</span></div>
+        <span class="chip" style="background:${p.color}">${p.heat? "🌶".repeat(p.heat):T("Sin picante","Not spicy")}</span></div>
       <div class="mb"><div class="char" style="color:${p.color}">${p.char}</div>
-        <h3>${p.name}</h3>
-        <div class="from"><em>Desde <b>${money(p.sizes[0][1])}</b></em><span>Ver →</span></div></div></a>`).join("");
+        <h3>${L(p.name)}</h3>
+        <div class="from"><em>${T("Desde","From")} <b>${money(p.sizes[0][1])}</b> <small class="usd">${usd(p.sizes[0][1])}</small></em><span>${T("Ver","View")} →</span></div></div></a>`).join("");
 }
 function prodHTML(p){
   const s = sel[p.id] ?? 0;
   return `<div class="pm-img"><img src="${p.img}" alt="${p.char}"></div>
    <div class="pm-body" style="--c:${p.color}">
     <div class="char" style="color:${p.color}">${p.char}</div>
-    <h3>${p.name}</h3>
-    ${p.order?'<div class="pm-order">Sobre pedido · listo en 3 días</div>':''}
-    <p>${p.desc}</p>
-    <div class="heat">Picor ${[0,1,2,3].map(i=>`<i class="${i<p.heat?'f':''}"></i>`).join("")}</div>
-    <div class="sizes">${p.sizes.map((z,i)=>`<button class="${i===s?'on':''}" onclick="pick('${p.id}',${i})">${z[0]}<b>${money(z[1])}</b></button>`).join("")}</div>
-    <button class="btn add ${p.dark?'dark':''}" onclick="addP('${p.id}');closeProd()">Agregar al carrito</button>
-    <a href="#recetas" class="pm-link" onclick="closeProd();renderTabs('${p.id}')">Ver 5 formas de usarla →</a>
+    <h3>${L(p.name)}</h3>
+    ${p.order?`<div class="pm-order">${T("Sobre pedido · listo en 3 días","Made to order · ready in 3 days")}</div>`:''}
+    <p>${L(p.desc)}</p>
+    <div class="sizes">${p.sizes.map((z,i)=>`<button class="${i===s?'on':''}" onclick="pick('${p.id}',${i})">${z[0]}<b>${money(z[1])}</b><small class="usd">${usd(z[1])}</small></button>`).join("")}</div>
+    <button class="btn add ${p.dark?'dark':''}" onclick="addP('${p.id}');closeProd()">${T("Agregar al carrito","Add to cart")}</button>
+    <a href="#recetas" class="pm-link" onclick="closeProd();renderTabs('${p.id}')">${T("Ver 5 formas de usarla","See 5 ways to use it")} →</a>
    </div>`;
 }
 let curProd=null;
@@ -576,48 +673,44 @@ document.getElementById("filters").addEventListener("click",e=>{
   document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
   curF=b.dataset.f; renderGrid(curF);
 });
-
 function renderPure(){
-  document.getElementById("pure").innerHTML = PURE.map(p=>`<div class="pcard"><div class="ic">${p.ic}</div><h3>${p.name}</h3><p>${p.desc}</p>
-    <div class="opts">${p.sizes.map((z,i)=>`<div class="opt"><span>${z[0]} · <b>${money(z[1])}</b></span><button onclick="addPure('${p.id}',${i})" aria-label="Agregar">+</button></div>`).join("")}</div></div>`).join("");
+  document.getElementById("pure").innerHTML = PURE.map(p=>`<div class="pcard"><div class="ic">${p.ic}</div><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
+    <div class="opts">${p.sizes.map((z,i)=>`<div class="opt"><span>${z[0]} · <b>${money(z[1])}</b> <small class="usd">${usd(z[1])}</small></span><button onclick="addPure('${p.id}',${i})" aria-label="${T("Agregar","Add")}">+</button></div>`).join("")}</div></div>`).join("");
 }
-
-function add(key,name,size,price,img){
+function add(key){
   const it = cart.find(c=>c.key===key);
-  if(it) it.q++; else cart.push({key,name,size,price,img,q:1});
-  save(); renderCart(); toast(`${name} (${size}) agregado`);
+  if(it) it.q++; else cart.push({key,q:1});
+  save(); renderCart(); const inf=itemInfo(key); toast(`${inf.name} (${inf.size}) ${T("agregado","added")}`);
 }
-function addP(id){ const p=P.find(x=>x.id===id), i=sel[id]??0, z=p.sizes[i]; add(id+"-"+i, p.char+" · "+p.name, z[0], z[1], p.img); }
-function addPure(id,i){ const p=PURE.find(x=>x.id===id), z=p.sizes[i]; add(id+"-"+i, p.name, z[0], z[1], null); }
+function addP(id){ add(id+"-"+(sel[id]??0)); }
+function addPure(id,i){ add(id+"-"+i); }
 function chg(key,d){ const it=cart.find(c=>c.key===key); if(!it) return; it.q+=d; if(it.q<=0) cart=cart.filter(c=>c!==it); save(); renderCart(); }
-const subtotal = () => cart.reduce((s,c)=>s+c.price*c.q,0);
-
+const subtotal = () => cart.reduce((s,c)=>s+itemInfo(c.key).price*c.q,0);
 function renderCart(){
   document.getElementById("count").textContent = cart.reduce((s,c)=>s+c.q,0);
-  document.getElementById("sub").textContent = money(subtotal());
-  document.getElementById("items").innerHTML = cart.length ? cart.map(c=>`<div class="item">
-    ${c.img?`<img src="${c.img}" alt="">`:'<div class="ph2">🧂</div>'}
-    <div><b>${c.name}</b><small>${c.size} · ${money(c.price)}</small></div>
-    <div class="qty"><button onclick="chg('${c.key}',-1)">−</button>${c.q}<button onclick="chg('${c.key}',1)">+</button></div></div>`).join("")
-    : '<div class="empty">Tu carrito está vacío.<br>¡Elige un sabor!</div>';
+  document.getElementById("sub").innerHTML = both(subtotal());
+  document.getElementById("items").innerHTML = cart.length ? cart.map(c=>{const inf=itemInfo(c.key); return `<div class="item">
+    ${inf.img?`<img src="${inf.img}" alt="">`:'<div class="ph2">🧂</div>'}
+    <div><b>${inf.name}</b><small>${inf.size} · ${money(inf.price)} (${usd(inf.price)})</small></div>
+    <div class="qty"><button onclick="chg('${c.key}',-1)">−</button>${c.q}<button onclick="chg('${c.key}',1)">+</button></div></div>`}).join("")
+    : `<div class="empty">${T("Tu carrito está vacío.<br>¡Elige un sabor!","Your cart is empty.<br>Pick a flavor!")}</div>`;
 }
-
 let deliv="nacional";
 document.getElementById("deliv").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   deliv=b.dataset.d; document.querySelectorAll("#deliv button").forEach(x=>x.classList.toggle("on",x===b));
 });
-
 function orderText(pay){
   const v=id=>document.getElementById(id).value.trim();
   let t="¡Hola Gran Marinero! 🧂⚓ Quiero hacer este pedido:\n\n";
-  cart.forEach(c=>t+=`• ${c.q} x ${c.name} (${c.size}) — ${money(c.price*c.q)}\n`);
-  t+=`\nSubtotal: ${money(subtotal())}\n`;
+  cart.forEach(c=>{const inf=itemInfo(c.key); t+=`• ${c.q} x ${inf.nameEs} (${inf.size}) — ${money(inf.price*c.q)}\n`;});
+  t+=`\nSubtotal: ${money(subtotal())} MXN (${usd(subtotal())})\n`;
   t+=`Entrega: ${deliv==="nacional"?"Envío nacional por paquetería":"Entrega local"}\n`;
   if(v("fname")) t+=`Nombre: ${v("fname")}\n`;
   if(v("fcity")) t+=`Ciudad / CP: ${v("fcity")}\n`;
   if(v("faddr")) t+=`Dirección: ${v("faddr")}\n`;
   t+=`Pago: ${pay}`;
+  if(LANG==="en") t+=`\n(Cliente de la página en inglés)`;
   return t;
 }
 function showMsg(m){ const el=document.getElementById("msg"); el.textContent=m; el.style.display="block"; }
@@ -626,28 +719,27 @@ function goWA(text){
   const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
 }
 function sendWA(){
-  if(!cart.length) return showMsg("Agrega al menos un producto a tu carrito.");
+  if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
   goWA(orderText("Transferencia o efectivo (por confirmar)"));
 }
 function payOnline(){
-  if(!cart.length) return showMsg("Agrega al menos un producto a tu carrito.");
+  if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
   if(PAGO_LINK){ const a=document.createElement("a"); a.href=PAGO_LINK; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); return; }
-  showMsg("Te enviamos tu liga de pago con tarjeta por WhatsApp, junto con el costo de envío.");
+  showMsg(T("Te enviamos tu liga de pago con tarjeta por WhatsApp, junto con el costo de envío.","We'll send your card payment link via WhatsApp, along with the shipping cost."));
   goWA(orderText("Con tarjeta en línea. Por favor envíenme la liga de pago 💳"));
 }
-
 function openCart(){ document.getElementById("drawer").classList.add("on"); document.getElementById("overlay").classList.add("on"); }
 function closeCart(){ document.getElementById("drawer").classList.remove("on"); document.getElementById("overlay").classList.remove("on"); }
 let tt; function toast(m){ const t=document.getElementById("toast"); t.textContent="✓ "+m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1800); }
-
+let curTab="medusa";
 function renderTabs(id){
-  const p=P.find(x=>x.id===id);
+  curTab=id; const p=P.find(x=>x.id===id);
   document.getElementById("tabs").innerHTML=P.map(x=>`<button style="--c:${x.color}" class="${x.id===id?'on':''}" onclick="renderTabs('${x.id}')">${x.char}</button>`).join("");
-  const on=document.querySelector("#tabs .on"); if(on&&on.scrollIntoView&&document.getElementById("tabs").scrollWidth>document.getElementById("tabs").clientWidth){const t=document.getElementById("tabs");t.scrollTo({left:on.offsetLeft-t.clientWidth/2+on.offsetWidth/2,behavior:"smooth"});}
+  const t=document.getElementById("tabs"), on=t.querySelector(".on"); if(on&&t.scrollWidth>t.clientWidth){t.scrollTo({left:on.offsetLeft-t.clientWidth/2+on.offsetWidth/2,behavior:"smooth"});}
   const r=document.getElementById("recipe"); r.style.setProperty("--c",p.color);
-  r.innerHTML=`<img src="${p.img}" alt="${p.char}"><div><div class="eyebrow" style="color:${p.color}">${p.char}</div><h3>${p.name}</h3>
-    <ol>${p.uses.map(u=>`<li><div><b>${u[0]}</b><span>${u[1]}</span></div></li>`).join("")}</ol>
-    <button class="btn add ${p.dark?'dark':''}" style="--c:${p.color};width:auto;margin-top:20px" onclick="addP('${p.id}')">Agregar ${p.char} · ${money(p.sizes[0][1])}</button></div>`;
+  r.innerHTML=`<div class="rhead"><img src="${p.img}" alt="${p.char}"><div><div class="eyebrow" style="color:${p.color}">${p.char}</div><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
+     <button class="btn add ${p.dark?'dark':''}" style="--c:${p.color}" onclick="addP('${p.id}')">${T("Agregar","Add")} · ${money(p.sizes[0][1])} <small class="usd">${usd(p.sizes[0][1])}</small></button></div></div>
+    <ul class="uses">${p.uses.map((u,i)=>`<li><img src="img/usos/${p.id}${i+1}.jpg" alt="${L(u[0])}" loading="lazy"><div><b>${L(u[0])}</b><span>${L(u[1])}</span></div></li>`).join("")}</ul>`;
 }
 
 // burbujas
@@ -664,7 +756,7 @@ addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40));
 })();
 
 renderGrid();
-if(location.hash&&P.some(x=>"#"+x.id===location.hash)) setTimeout(()=>openProd(location.hash.slice(1)),300); renderPure(); renderCart(); renderTabs("medusa");
+if(location.hash&&P.some(x=>"#"+x.id===location.hash)) setTimeout(()=>openProd(location.hash.slice(1)),300); renderPure(); renderCart(); renderTabs("medusa"); translateStatic();
 </script>
 </body>
 </html>
