@@ -395,6 +395,10 @@ body.locked{overflow:hidden}
  .sp-hero{padding:30px 16px 40px}.sp-wrap{grid-template-columns:1fr;gap:22px}
  .sp-art{width:120%;right:-35%;top:62%;opacity:.3}
  .sp-art.photo{width:100%;right:0;top:0;opacity:.35;-webkit-mask-image:none;mask-image:none}
+ .sp-art.photo.a-vaquita{top:auto;bottom:0;height:auto;aspect-ratio:1666/944;opacity:.5;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+ .sp-art.photo.a-vaquita img{height:100%}
+ .sp-hero:has(.a-vaquita){padding-bottom:200px}
+ .sp-art.photo.a-vaquita{opacity:.6}
  .sp-uses{padding:44px 16px}.sp-use,.sp-use:nth-child(even){grid-template-columns:1fr;gap:12px;padding:14px}.sp-use:nth-child(even) img{order:0}
  .sp-use img{aspect-ratio:16/10}.sp-use h3{font-size:1.3rem}
  .sp-crew{grid-template-columns:repeat(2,1fr)}.sp-crew .mini-art{width:52px;right:-8px;top:-8px}
