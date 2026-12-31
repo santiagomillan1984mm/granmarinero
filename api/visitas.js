@@ -1,8 +1,8 @@
 // Contador de visitas de Gran Marinero.
-// POST {t:"v"|"wa"|"tr", o:origen, d:aparato} suma 1 (v = visita, wa = pedido por WhatsApp, tr = pago por transferencia).
+// POST {t:"v"|"wa"|"tr"|"pd", o:origen, d:aparato} suma 1 (v = visita, wa = dudas por WhatsApp, tr = pago por transferencia, pd = pedido confirmado).
 // POST {reset:true} (vendedor) pone todo en cero.  GET (vendedor) devuelve totales, origen, aparato y ciudades (30 días).
 const b = require("./_base");
-const TIPOS = ["v", "wa", "tr"];
+const TIPOS = ["v", "wa", "tr", "pd"];
 const ORIGENES = ["facebook", "instagram", "google", "tiktok", "whatsapp", "otro", "directo"];
 const DIA = 86400, MIAS = "gm:mias";
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|vercel|preview|screenshot|facebookexternalhit|whatsapp\/|pingdom|uptime|python|curl|wget|node-fetch|axios|playwright|puppeteer/i;
