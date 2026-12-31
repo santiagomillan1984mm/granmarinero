@@ -420,6 +420,19 @@ body.locked{overflow:hidden}
 .opt.on{border-color:var(--sea);background:#eef5f9}
 @media(max-width:700px){.pph{aspect-ratio:1}}
 
+
+/* TRANSFERENCIA */
+.bank{margin-top:12px;background:#f3f8fb;border:1.5px solid var(--sea);border-radius:14px;padding:14px}
+.bank-h{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin-bottom:8px}
+.bank-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #cfdde6;font-size:.9rem}
+.bank-r span{color:var(--muted);min-width:64px}
+.bank-r b{flex:1;color:var(--navy)}
+.bank-r b .usd{display:inline;margin-left:4px}
+.bank .btn{width:100%;justify-content:center;margin-top:10px}
+.bank-r .clabe{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
+.copy{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:.35em .8em;font-size:.78rem;cursor:pointer}
+.bank-n{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+
 /* CART */
 .overlay{position:fixed;inset:0;background:rgba(4,14,26,.55);opacity:0;pointer-events:none;transition:.25s;z-index:55}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -554,7 +567,7 @@ body.locked{overflow:hidden}
     <div class="ship-grid">
       <div class="scard"><div class="ic">📦</div><h3>Envío nacional</h3><p>Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.</p></div>
       <div class="scard"><div class="ic">🛵</div><h3>Entrega local</h3><p>Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.</p></div>
-      <div class="scard"><div class="ic">💳</div><h3>Pago en línea</h3><p>Paga con tarjeta de crédito o débito de forma segura.</p></div>
+      <div class="scard"><div class="ic">🏦</div><h3>Transferencia bancaria</h3><p>Paga por transferencia o depósito a nuestra cuenta Banorte y mándanos tu comprobante por WhatsApp.</p></div>
       <div class="scard"><div class="ic">💬</div><h3>Pedido por WhatsApp</h3><p>Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.</p></div>
     </div>
   </div>
@@ -615,11 +628,20 @@ body.locked{overflow:hidden}
       <label for="fcity">Ciudad y código postal</label><input id="fcity" placeholder="Ej. Cabo San Lucas, BCS 23450">
       <label for="faddr">Dirección o punto de entrega</label><textarea id="faddr" rows="2" placeholder="Calle, número, colonia"></textarea>
     </div>
+    <div class="bank" id="bank" hidden>
+      <div class="bank-h">Datos para transferencia</div>
+      <div class="bank-r"><span>Banco</span><b>Banorte</b></div>
+      <div class="bank-r"><span>Titular</span><b>Luis Mario Oseguera Larios</b></div>
+      <div class="bank-r"><span>CLABE</span><b class="clabe">072 041 013998058614</b><button type="button" class="copy" onclick="copyClabe(this)">Copiar</button></div>
+      <div class="bank-r"><span>Monto</span><b id="bankAmt">$0</b></div>
+      <p class="bank-n">Al terminar tu transferencia, envíanos tu pedido y el comprobante por WhatsApp. El envío se cotiza aparte según tu código postal.</p>
+      <button class="btn btn-wa" onclick="sendBank()">💬 Enviar pedido y comprobante</button>
+    </div>
   </div>
   <div class="dfoot">
     <div class="tot"><span>Subtotal</span><span id="sub">$0</span></div>
     <div class="note">El costo de envío se confirma según tu código postal.</div>
-    <button class="btn btn-dark" onclick="payOnline()">💳 Pagar en línea</button>
+    <button class="btn btn-dark" onclick="payBank()">🏦 Pagar por transferencia</button>
     <button class="btn btn-wa" onclick="sendWA()">💬 Pedir por WhatsApp</button>
     <div class="msg" id="msg"></div>
   </div>
@@ -629,8 +651,7 @@ body.locked{overflow:hidden}
 
 <script>
 const WA = "526121500792";
-// Cuando tengan su liga de cobro (Mercado Pago / Stripe), pégala aquí:
-const PAGO_LINK = "";
+const CLABE = "072041013998058614";
 const TC = 18; // pesos por dólar
 
 const P = [
@@ -781,7 +802,7 @@ let LANG="es";
 try{ LANG = localStorage.getItem("gm_lang") || ((navigator.language||"").toLowerCase().startsWith("en")?"en":"es"); }catch(e){}
 const L = o => (o && typeof o==="object") ? (o[LANG]||o.es) : o;
 const T = (es,en) => LANG==="en"?en:es;
-const EN = {"Nosotros": "About", "Sazonadores": "Seasonings", "Sal pura": "Sea salt", "Recetas": "Recipes", "Envíos": "Shipping", "🛒 Carrito": "🛒 Cart", "Sumérgete a un mar de sabores": "Dive into a sea of flavors", "Seis sazonadores artesanales hechos con sal de mar, para mariscos, carnes, fruta y cócteles.": "Six handcrafted sea salt seasonings for seafood, meat, fruit and cocktails.", "Ver sabores →": "See flavors →", "Cómo usarlas": "How to use them", "Artesanal": "Handcrafted", "Ingredientes naturales": "Natural ingredients", "Envíos a todo México": "Shipping across Mexico", "Sabor con alma del mar": "Flavor with a sea soul", "Una tripulación de sabores": "A crew of flavors", "Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.": "Every Gran Marinero jar has its own sea character: a jellyfish, a sea dragon, a coral, a devil fish, Cthulhu and a vaquita porpoise; all start with sea salt, blended with real Mexican ingredients.", "Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.": "Use them on ceviche, aguachile, steaks and fruit, or to rim your mezcal or michelada. One pinch and the dish tastes different.", "sabores únicos": "unique flavors", "Verlos →": "See them →", "artesanal, hecho a mano": "handcrafted", "Ver recetas →": "See recipes →", "estados con envío": "states we ship to", "Ver envíos →": "See shipping →", "Entrega local →": "Local delivery →", "Tienda": "Shop", "Elige tu sazonador": "Choose your seasoning", "Toca un sabor para ver tamaños, precio y cómo usarlo.": "Tap a flavor to see sizes, price and how to use it.", "Todos": "All", "Picantes": "Spicy", "Para mariscos": "For seafood", "Para carnes": "For meat", "Para bebidas": "For drinks", "Del mar a tu cocina": "From the sea to your kitchen", "Sal pura de mar": "Pure sea salt", "Sal de mar sin mezclas. Hay presentaciones para tu casa y costales para restaurantes y negocios.": "Unblended sea salt, in sizes for your home and bulk sacks for restaurants and businesses.", "Ideas para tu cocina": "Ideas for your kitchen", "5 formas de disfrutar cada sabor": "5 ways to enjoy each flavor", "Elige un sabor y te damos ideas para usarlo.": "Pick a flavor and we'll give you ideas to use it.", "Envíos y pagos": "Shipping & payment", "Llega a todo México": "We ship across Mexico", "Enviamos tus sazonadores por paquetería a todo el país, o te los entregamos en persona si estás en la zona.": "We ship your seasonings anywhere in the country, or deliver in person if you're in the area.", "Envío nacional": "Nationwide shipping", "Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.": "Courier to any state. We'll send your tracking number on WhatsApp.", "Entrega local": "Local delivery", "Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.": "Home delivery or a meeting point. We'll set the day and time with you.", "Pago en línea": "Pay online", "Paga con tarjeta de crédito o débito de forma segura.": "Pay securely with a credit or debit card.", "Pedido por WhatsApp": "Order via WhatsApp", "Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.": "Fill your cart and send us your order. Pay by bank transfer or cash on delivery.", "Preguntas": "Questions", "Preguntas frecuentes": "FAQ", "¿Cuánto tarda mi pedido?": "How long does my order take?", "Los sabores en existencia salen en 1 a 2 días hábiles. Las sales de cítricos, jamaica y chapulín se hacen sobre pedido y tardan 3 días en prepararse. La paquetería tarda de 2 a 5 días hábiles más, según tu ciudad.": "In-stock flavors ship in 1–2 business days. Citrus, hibiscus and grasshopper salts are made to order and take 3 days. Courier delivery takes another 2–5 business days depending on your city.", "¿Cuánto cuesta el envío?": "How much is shipping?", "Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.": "It depends on your zip code and order size. We'll confirm it on WhatsApp before shipping.", "¿Pican mucho?": "Are they spicy?", "Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.": "Only Pez Diablo (chiltepin) and Coral de Fuego (grasshopper with chile) are spicy. Medusa, Dragón de Mar, Cthulhu and Vaquita Marina are not.", "¿Venden por mayoreo o a restaurantes?": "Do you sell wholesale or to restaurants?", "Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.": "Yes. We have 10, 25 and 50 kg sacks of Colima salt, and special seasoning prices for restaurants, bars and stores. Message us on WhatsApp.", "¿Cuánto duran?": "How long do they last?", "Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.": "Keep them tightly closed in a cool, dry place, away from moisture and direct sunlight. That way they keep their flavor and aroma for months.", "Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.": "Dive into a sea of flavors. Artisan salts and seasonings made in Cabo San Lucas, Baja California Sur.", "Contacto": "Contact", "Hechas en Cabo San Lucas, Baja California Sur": "Made in Cabo San Lucas, Baja California Sur", "© 2026 Gran Marinero · Todos los derechos reservados": "© 2026 Gran Marinero · All rights reserved", "Tu pedido": "Your order", "¿Cómo lo quieres recibir?": "How would you like to receive it?", "📦 Envío nacional": "📦 Nationwide shipping", "Paquetería": "Courier", "🛵 Entrega local": "🛵 Local delivery", "En la zona": "In the area", "Nombre": "Name", "Ciudad y código postal": "City and zip code", "Dirección o punto de entrega": "Address or meeting point", "El costo de envío se confirma según tu código postal.": "Shipping cost is confirmed based on your zip code.", "💳 Pagar en línea": "💳 Pay online", "💬 Pedir por WhatsApp": "💬 Order via WhatsApp", "Cerrar": "Close", "Carrito": "Cart", "Tu nombre": "Your name", "Ej. Cabo San Lucas, BCS 23450": "e.g. Cabo San Lucas, BCS 23450", "Calle, número, colonia": "Street, number, neighborhood", "Agregar": "Add"};
+const EN = {"Nosotros": "About", "Sazonadores": "Seasonings", "Sal pura": "Sea salt", "Recetas": "Recipes", "Envíos": "Shipping", "🛒 Carrito": "🛒 Cart", "Sumérgete a un mar de sabores": "Dive into a sea of flavors", "Seis sazonadores artesanales hechos con sal de mar, para mariscos, carnes, fruta y cócteles.": "Six handcrafted sea salt seasonings for seafood, meat, fruit and cocktails.", "Ver sabores →": "See flavors →", "Cómo usarlas": "How to use them", "Artesanal": "Handcrafted", "Ingredientes naturales": "Natural ingredients", "Envíos a todo México": "Shipping across Mexico", "Sabor con alma del mar": "Flavor with a sea soul", "Una tripulación de sabores": "A crew of flavors", "Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.": "Every Gran Marinero jar has its own sea character: a jellyfish, a sea dragon, a coral, a devil fish, Cthulhu and a vaquita porpoise; all start with sea salt, blended with real Mexican ingredients.", "Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.": "Use them on ceviche, aguachile, steaks and fruit, or to rim your mezcal or michelada. One pinch and the dish tastes different.", "sabores únicos": "unique flavors", "Verlos →": "See them →", "artesanal, hecho a mano": "handcrafted", "Ver recetas →": "See recipes →", "estados con envío": "states we ship to", "Ver envíos →": "See shipping →", "Entrega local →": "Local delivery →", "Tienda": "Shop", "Elige tu sazonador": "Choose your seasoning", "Toca un sabor para ver tamaños, precio y cómo usarlo.": "Tap a flavor to see sizes, price and how to use it.", "Todos": "All", "Picantes": "Spicy", "Para mariscos": "For seafood", "Para carnes": "For meat", "Para bebidas": "For drinks", "Del mar a tu cocina": "From the sea to your kitchen", "Sal pura de mar": "Pure sea salt", "Sal de mar sin mezclas. Hay presentaciones para tu casa y costales para restaurantes y negocios.": "Unblended sea salt, in sizes for your home and bulk sacks for restaurants and businesses.", "Ideas para tu cocina": "Ideas for your kitchen", "5 formas de disfrutar cada sabor": "5 ways to enjoy each flavor", "Elige un sabor y te damos ideas para usarlo.": "Pick a flavor and we'll give you ideas to use it.", "Envíos y pagos": "Shipping & payment", "Llega a todo México": "We ship across Mexico", "Enviamos tus sazonadores por paquetería a todo el país, o te los entregamos en persona si estás en la zona.": "We ship your seasonings anywhere in the country, or deliver in person if you're in the area.", "Envío nacional": "Nationwide shipping", "Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.": "Courier to any state. We'll send your tracking number on WhatsApp.", "Entrega local": "Local delivery", "Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.": "Home delivery or a meeting point. We'll set the day and time with you.", "Pedido por WhatsApp": "Order via WhatsApp", "Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.": "Fill your cart and send us your order. Pay by bank transfer or cash on delivery.", "Preguntas": "Questions", "Preguntas frecuentes": "FAQ", "¿Cuánto tarda mi pedido?": "How long does my order take?", "Los sabores en existencia salen en 1 a 2 días hábiles. Las sales de cítricos, jamaica y chapulín se hacen sobre pedido y tardan 3 días en prepararse. La paquetería tarda de 2 a 5 días hábiles más, según tu ciudad.": "In-stock flavors ship in 1–2 business days. Citrus, hibiscus and grasshopper salts are made to order and take 3 days. Courier delivery takes another 2–5 business days depending on your city.", "¿Cuánto cuesta el envío?": "How much is shipping?", "Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.": "It depends on your zip code and order size. We'll confirm it on WhatsApp before shipping.", "¿Pican mucho?": "Are they spicy?", "Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.": "Only Pez Diablo (chiltepin) and Coral de Fuego (grasshopper with chile) are spicy. Medusa, Dragón de Mar, Cthulhu and Vaquita Marina are not.", "¿Venden por mayoreo o a restaurantes?": "Do you sell wholesale or to restaurants?", "Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.": "Yes. We have 10, 25 and 50 kg sacks of Colima salt, and special seasoning prices for restaurants, bars and stores. Message us on WhatsApp.", "¿Cuánto duran?": "How long do they last?", "Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.": "Keep them tightly closed in a cool, dry place, away from moisture and direct sunlight. That way they keep their flavor and aroma for months.", "Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.": "Dive into a sea of flavors. Artisan salts and seasonings made in Cabo San Lucas, Baja California Sur.", "Contacto": "Contact", "Hechas en Cabo San Lucas, Baja California Sur": "Made in Cabo San Lucas, Baja California Sur", "© 2026 Gran Marinero · Todos los derechos reservados": "© 2026 Gran Marinero · All rights reserved", "Tu pedido": "Your order", "¿Cómo lo quieres recibir?": "How would you like to receive it?", "📦 Envío nacional": "📦 Nationwide shipping", "Paquetería": "Courier", "🛵 Entrega local": "🛵 Local delivery", "En la zona": "In the area", "Nombre": "Name", "Ciudad y código postal": "City and zip code", "Dirección o punto de entrega": "Address or meeting point", "El costo de envío se confirma según tu código postal.": "Shipping cost is confirmed based on your zip code.", "💬 Pedir por WhatsApp": "💬 Order via WhatsApp", "Cerrar": "Close", "Carrito": "Cart", "Tu nombre": "Your name", "Ej. Cabo San Lucas, BCS 23450": "e.g. Cabo San Lucas, BCS 23450", "Calle, número, colonia": "Street, number, neighborhood", "Agregar": "Add", "Transferencia bancaria": "Bank transfer", "Paga por transferencia o depósito a nuestra cuenta Banorte y mándanos tu comprobante por WhatsApp.": "Pay by bank transfer or deposit to our Banorte account and send us your receipt on WhatsApp.", "🏦 Pagar por transferencia": "🏦 Pay by bank transfer", "Datos para transferencia": "Transfer details", "Banco": "Bank", "Titular": "Account holder", "Monto": "Amount", "Copiar": "Copy", "Al terminar tu transferencia, envíanos tu pedido y el comprobante por WhatsApp. El envío se cotiza aparte según tu código postal.": "Once your transfer is done, send us your order and the receipt on WhatsApp. Shipping is quoted separately based on your zip code.", "💬 Enviar pedido y comprobante": "💬 Send order and receipt"};
 const origText=new WeakMap();
 function translateStatic(){
   const skip="script,style,#grid,#pure,#tabs,#recipe,#items,#pmc,#umc,#salpage,#langBtn,#sub,.facts b";
@@ -800,7 +821,8 @@ function setLang(l){ LANG=l; try{localStorage.setItem("gm_lang",l)}catch(e){}
   translateStatic(); renderGrid(curF); renderPure(); renderCart(); renderTabs(curTab);
   if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd);
   if(curUse) document.getElementById("umc").innerHTML=useHTML(curUse[0],curUse[1]);
-  if(curSalt) renderSalt(curSalt,true); }
+  if(curSalt) renderSalt(curSalt,true);
+  if(!document.getElementById("bank").hidden) document.getElementById("bankAmt").innerHTML=both(subtotal())+` <small class="usd">+ ${T("envío","shipping")}</small>`; }
 
 const money = n => "$" + n.toLocaleString("es-MX");
 const usd = n => "US$" + (n/TC).toFixed(2);
@@ -904,13 +926,19 @@ function goWA(text){
 }
 function sendWA(){
   if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
-  goWA(orderText("Transferencia o efectivo (por confirmar)"));
+  goWA(orderText("Transferencia o efectivo al recibir (por confirmar)"));
 }
-function payOnline(){
+function payBank(){
   if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
-  if(PAGO_LINK){ const a=document.createElement("a"); a.href=PAGO_LINK; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); return; }
-  showMsg(T("Te enviamos tu liga de pago con tarjeta por WhatsApp, junto con el costo de envío.","We'll send your card payment link via WhatsApp, along with the shipping cost."));
-  goWA(orderText("Con tarjeta en línea. Por favor envíenme la liga de pago 💳"));
+  document.getElementById("msg").style.display="none";
+  document.getElementById("bankAmt").innerHTML=both(subtotal())+` <small class="usd">+ ${T("envío","shipping")}</small>`;
+  const b=document.getElementById("bank"); b.hidden=false; b.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function copyClabe(btn){ const done=()=>{btn.textContent=T("¡Copiada!","Copied!"); setTimeout(()=>btn.textContent=T("Copiar","Copy"),1800)};
+  try{ navigator.clipboard.writeText(CLABE).then(done,()=>{btn.textContent=CLABE}); }catch(e){ btn.textContent=CLABE; } }
+function sendBank(){
+  if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
+  goWA(orderText("Transferencia a Banorte (CLABE "+CLABE+"). Adjunto mi comprobante 🧾"));
 }
 function openCart(){ document.getElementById("drawer").classList.add("on"); document.getElementById("overlay").classList.add("on"); }
 function closeCart(){ document.getElementById("drawer").classList.remove("on"); document.getElementById("overlay").classList.remove("on"); }
