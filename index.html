@@ -505,6 +505,46 @@ body.has-promo .salpage{top:40px}
 @keyframes ecoMegaR{0%,60%,100%{transform:scaleX(-1) rotate(0)}70%{transform:scaleX(-1) rotate(-12deg) scale(1.15)}80%{transform:scaleX(-1) rotate(8deg)}90%{transform:scaleX(-1) rotate(-6deg)}}
 @media(max-width:700px){.eco{padding:24px 14px 6px}.eco-card{padding:62px 18px 26px}.eco-mega{top:12px;font-size:2rem}.eco-icons{font-size:1.3rem;gap:8px}.eco-p{font-size:.98rem}.eco-no{font-size:.92rem}}
 
+
+/* OFERTAS */
+.was{color:#9fb5c8;font-weight:500;font-size:.85em;margin-right:4px}
+.pcard .was,.sp-uses .was{color:#a3a3a3}
+.sizes .was{display:block;margin:2px 0 0}
+body.has-pill .salpage{padding-bottom:80px}body.has-pill footer{padding-bottom:90px}
+.of-badge{position:absolute;top:8px;right:8px;background:#e2382a;color:#fff;font-family:"Lilita One","Big Shoulders Display",sans-serif;font-size:.85rem;padding:.25em .6em;border-radius:10px;transform:rotate(4deg);box-shadow:0 3px 0 #9e1f15;animation:ofPulse 1.8s ease-in-out infinite}
+@keyframes ofPulse{50%{transform:rotate(4deg) scale(1.1)}}
+.of-mini{font-style:normal;background:#e2382a;color:#fff;border-radius:6px;padding:.05em .4em;font-size:.72rem;font-weight:700}
+.sp-of{display:inline-block;background:rgba(226,56,42,.18);border:1.5px solid #e2382a;color:#fff;border-radius:12px;padding:.45em .9em;margin:0 0 12px;font-size:.92rem}
+.ofertas{background:linear-gradient(180deg,var(--cream),#fde8d8);padding:40px 22px 60px}
+.of-wrap{max-width:1000px;margin:0 auto}
+.of-h{text-align:center;margin-bottom:22px}.of-h h2{margin:.3em 0 0}
+.of-tag{display:inline-block;background:#e2382a;color:#fff;font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.3em 1em;border-radius:999px}
+.of-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.of-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:#fff;border:2px dashed #e2382a;border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.of-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(226,56,42,.18)}
+.of-big{font-family:"Lilita One","Zilla Slab",serif;font-size:2rem;color:#fff;background:#e2382a;border-radius:14px;padding:.15em .45em;transform:rotate(-4deg)}
+.of-card b{display:block;font-size:1.08rem}.of-card small{display:block;color:var(--muted);font-size:.85rem}.of-card em{display:block;font-style:normal;color:#c0254a;font-weight:700;font-size:.82rem;margin-top:4px}
+.vof-list{display:grid;gap:8px;margin-bottom:12px}
+.vof{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #dfe6ec;border-radius:12px;padding:10px 12px}
+.vof b{margin-right:8px}.vof small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.vof-st{font-size:.7rem;font-weight:700;padding:.15em .6em;border-radius:999px;background:#eee}.vof-st.on{background:#d9f3e3;color:#1d8a4a}.vof-st.pro{background:#e3eefb;color:#1f6f9e}.vof-st.pa,.vof-st.fin{background:#f3e5e5;color:#9e1f15}
+.vof-b{display:flex;gap:6px;flex:none}.vof-b button{border:1px solid #cdd8e0;background:#fff;border-radius:999px;padding:.3em .7em;font-size:.78rem;cursor:pointer}.vof-b .del{color:#c0254a}
+.vof-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vnd-f select{display:block;width:100%;margin-top:4px;padding:.7em .9em;border:1px solid #cdd8e0;border-radius:10px;font:inherit;background:#fff}
+.vof-chks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 10px;max-height:230px;overflow:auto;border:1px solid #e3e9ee;border-radius:10px;padding:8px;margin:6px 0}
+.vof-chk{display:flex;gap:6px;align-items:center;font-size:.86rem;padding:3px 0;cursor:pointer}
+.vof-acts{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:8px}
+@media(max-width:600px){.vof{flex-direction:column;align-items:flex-start}.vof-row{grid-template-columns:1fr}}
+
+
+.of-pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:8px;max-width:min(460px,calc(100vw - 190px));background:#e2382a;color:#fff;border:2px solid #fff;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 10px 26px rgba(226,56,42,.45);cursor:pointer;font:600 .9rem "DM Sans";animation:ofPillIn .5s ease, ofPillBob 3s ease-in-out .5s infinite}
+.of-pill[hidden]{display:none}
+.of-pill-b{flex:none;background:#fff;color:#e2382a;font-family:"Lilita One","Big Shoulders Display",sans-serif;font-size:1rem;border-radius:999px;padding:.2em .6em}
+.of-pill-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.of-pill-v{flex:none;font-size:.8rem;opacity:.9}
+@keyframes ofPillIn{from{transform:translate(-50%,40px);opacity:0}}
+@keyframes ofPillBob{50%{transform:translate(-50%,-4px)}}
+@media(max-width:600px){.of-pill{bottom:18px;max-width:calc(100vw - 170px);font-size:.78rem;padding:5px 10px 5px 5px}.of-pill-v{display:none}}
+
 /* CART */
 .overlay{position:fixed;inset:0;background:rgba(4,14,26,.55);opacity:0;pointer-events:none;transition:.25s;z-index:55}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -598,6 +638,7 @@ body.has-promo .salpage{top:40px}
 </section>
 
 <div class="sea" style="--bg:#fbf5ea" aria-hidden="true"><svg viewBox="0 24 150 28" preserveAspectRatio="none"><g class="para"><use href="#gm-ola" x="48" y="0" fill="#071a2e" fill-opacity="0.7"/><use href="#gm-ola" x="48" y="3" fill="#071a2e" fill-opacity="0.5"/><use href="#gm-ola" x="48" y="5" fill="#071a2e" fill-opacity="0.3"/><use href="#gm-ola" x="48" y="7" fill="#071a2e" fill-opacity="1"/></g></svg></div>
+<section class="ofertas" id="ofertas" hidden aria-live="polite"></section>
 <section class="shop" id="tienda">
   <div class="wrap">
     <div class="center">
@@ -731,6 +772,7 @@ body.has-promo .salpage{top:40px}
   </div>
 </aside>
 <div class="toast" id="toast"></div>
+<button class="of-pill" id="ofPill" hidden onclick="irOfertas()"></button>
 <button id="langBtn" class="lang-btn" onclick="setLang(LANG==='en'?'es':'en')" aria-label="Idioma / Language"><span>🇺🇸</span>English</button>
 
 <script>
@@ -774,7 +816,7 @@ const P = [
     [{es:"Esquites y elotes gourmet",en:"Gourmet esquites and elotes"},{es:"Sobre esquites con mantequilla, limón y queso. Lleva un clásico mexicano a otro nivel.",en:"Sprinkle over corn with butter, lime and cheese. A Mexican classic, taken up a notch."}],
     [{es:"Cortes de carne y tacos",en:"Steaks and tacos"},{es:"Toque final sobre arrachera, rib eye, costillas o tacos de carne asada. Aporta un perfil tostado y muy particular.",en:"A finishing touch on skirt steak, rib eye, ribs or carne asada tacos, with a unique toasty profile."}],
     [{es:"Frutas tropicales",en:"Tropical fruit"},{es:"Con mango, piña, sandía y pepino. Para entradas frescas y botanas con identidad mexicana.",en:"With mango, pineapple, watermelon and cucumber, for fresh starters and snacks with Mexican flair."}]]},
-  {id:"pezdiablo", char:"Pez Diablo", color:"#e2382a", img:"img/pezdiablo.jpg", heat:2, order:false, tags:["picante","mariscos","bebidas","carnes"],
+  {id:"pezdiablo", char:"Pez Diablo", color:"#e2382a", img:"img/pezdiablo.jpg", heat:3, order:false, tags:["picante","mariscos","bebidas","carnes"],
    name:{es:"Sal con chile chiltepín",en:"Chiltepin chile salt"},
    desc:{es:"El picante artesanal de Baja. Sal con chiltepín, que pica fuerte y se quita rápido. Ideal para aguachiles, ceviches y micheladas.",
          en:"Baja's handcrafted heat. Salt with chiltepin chile: a sharp kick that fades fast. Ideal for aguachile, ceviche and micheladas."},
@@ -907,20 +949,22 @@ function setLang(l){ LANG=l; try{localStorage.setItem("gm_lang",l)}catch(e){}
   translateStatic(); renderGrid(curF); renderPure(); renderCart(); renderTabs(curTab);
   if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd);
   if(curUse) document.getElementById("umc").innerHTML=useHTML(curUse[0],curUse[1]);
-  if(curSalt) renderSalt(curSalt,true);
+  if(curSalt) renderSalt(curSalt,true); renderOfertas();
   if(!document.getElementById("bank").hidden) document.getElementById("bankAmt").innerHTML=both(subtotal())+` <small class="usd">+ ${T("envío","shipping")}</small>`; }
 
 const money = n => "$" + n.toLocaleString("es-MX");
 const usd = n => "US$" + (n/TC).toFixed(2);
 const both = n => `${money(n)} <small class="usd">${usd(n)}</small>`;
+const pz = z => `${z.o?`<s class="was">${money(z.o)}</s>`:''}<b>${money(z[1])}</b>`;
+const ofBadge = p => { const o=p.sizes.map(z=>z.of).find(Boolean); return o?`<span class="of-badge">${o.tipo==="pct"?"-"+o.valor+"%":T("OFERTA","SALE")}</span>`:""; };
 let cart = [];
 try{ cart = JSON.parse(localStorage.getItem("gm_cart")||"[]") }catch(e){}
 const save = () => { try{localStorage.setItem("gm_cart",JSON.stringify(cart))}catch(e){} };
 const sel = {};
 function itemInfo(key){
   const [id,i]=key.split("-"); const p=P.find(x=>x.id===id);
-  if(p){ const z=p.sizes[+i]; return z&&{name:p.char+" · "+L(p.name), nameEs:p.char+" · "+p.name.es, size:z[0], price:z[1], img:p.img}; }
-  const q=PURE.find(x=>x.id===id); if(q){ const z=q.sizes[+i]; return z&&{name:L(q.name), nameEs:q.name.es, size:z[0], price:z[1], img:z[2]||null}; }
+  if(p){ const z=p.sizes[+i]; return z&&{name:p.char+" · "+L(p.name), nameEs:p.char+" · "+p.name.es, size:z[0], price:z[1], of:!!z.of, img:p.img}; }
+  const q=PURE.find(x=>x.id===id); if(q){ const z=q.sizes[+i]; return z&&{name:L(q.name), nameEs:q.name.es, size:z[0], price:z[1], of:!!z.of, img:z[2]||null}; }
   return null;
 }
 cart = cart.filter(c=>itemInfo(c.key));
@@ -929,10 +973,10 @@ function renderGrid(f="all"){
   const g = document.getElementById("grid");
   g.innerHTML = P.filter(p=>f==="all"||p.tags.includes(f)).map(p=>`<a href="#${p.id}" class="mini" style="--c:${p.color}" onclick="showSalt('${p.id}');return false">
       <div class="ph"><img src="${p.img}" alt="${p.char}">
-        <span class="chip" style="background:${p.color}">${p.heat? "🌶".repeat(p.heat):T("Sin picante","Not spicy")}</span></div>
+        <span class="chip" style="background:${p.color}">${p.heat? "🌶".repeat(p.heat):T("Sin picante","Not spicy")}</span>${ofBadge(p)}</div>
       <div class="mb"><div class="char" style="color:${p.color}">${p.char}</div>
         <h3>${L(p.name)}</h3>
-        <div class="from"><em>${T("Desde","From")} <b>${money(p.sizes[0][1])}</b> <small class="usd">${usd(p.sizes[0][1])}</small></em><span>${T("Ver","View")} →</span></div></div></a>`).join("");
+        <div class="from"><em>${T("Desde","From")} ${pz(p.sizes[0])} <small class="usd">${usd(p.sizes[0][1])}</small></em><span>${T("Ver","View")} →</span></div></div></a>`).join("");
 }
 function prodHTML(p){
   const s = sel[p.id] ?? 0;
@@ -942,7 +986,7 @@ function prodHTML(p){
     <h3>${L(p.name)}</h3>
     ${p.order?`<div class="pm-order">${T("Sobre pedido · listo en 3 días","Made to order · ready in 3 days")}</div>`:''}
     <p>${L(p.desc)}</p>
-    <div class="sizes">${p.sizes.map((z,i)=>`<button class="${i===s?'on':''}" onclick="pick('${p.id}',${i})">${z[0]}<b>${money(z[1])}</b><small class="usd">${usd(z[1])}</small></button>`).join("")}</div>
+    <div class="sizes">${p.sizes.map((z,i)=>`<button class="${i===s?'on':''}" onclick="pick('${p.id}',${i})">${z[0]}${pz(z)}<small class="usd">${usd(z[1])}</small></button>`).join("")}</div>
     <button class="btn add ${p.dark?'dark':''}" onclick="addP('${p.id}');closeProd()">${T("Agregar al carrito","Add to cart")}</button>
     <a href="#recetas" class="pm-link" onclick="closeProd();renderTabs('${p.id}')">${T("Ver 5 formas de usarla","See 5 ways to use it")} →</a>
    </div>`;
@@ -964,7 +1008,7 @@ function renderPure(){
   document.getElementById("pure").innerHTML = PURE.map(p=>{const ph=p.sizes.find(z=>z[2]); return `<div class="pcard ${ph?'has-ph':''}" data-id="${p.id}">
     ${ph?`<div class="pph"><img src="${ph[2]}" alt="${L(p.name)}" id="pph-${p.id}"><span class="pw" id="pw-${p.id}">${ph[0]}</span></div>`:`<div class="ic">${p.ic}</div>`}
     <div class="pb"><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
-    <div class="opts">${p.sizes.map((z,i)=>`<div class="opt ${z[2]?'pick':''} ${z[2]&&z===ph?'on':''}" ${z[2]?`onclick="showPure('${p.id}',${i},this)"`:''}>${z[2]?`<img src="${z[2]}" alt="">`:''}<span>${z[0]} · <b>${money(z[1])}</b> <small class="usd">${usd(z[1])}</small></span><button onclick="event.stopPropagation();addPure('${p.id}',${i})" aria-label="${T("Agregar","Add")}">+</button></div>`).join("")}</div></div></div>`}).join("");
+    <div class="opts">${p.sizes.map((z,i)=>`<div class="opt ${z[2]?'pick':''} ${z[2]&&z===ph?'on':''}" ${z[2]?`onclick="showPure('${p.id}',${i},this)"`:''}>${z[2]?`<img src="${z[2]}" alt="">`:''}<span>${z[0]} · ${pz(z)} <small class="usd">${usd(z[1])}</small>${z.of?` <i class="of-mini">${z.of.tipo==="pct"?"-"+z.of.valor+"%":T("Oferta","Sale")}</i>`:""}</span><button onclick="event.stopPropagation();addPure('${p.id}',${i})" aria-label="${T("Agregar","Add")}">+</button></div>`).join("")}</div></div></div>`}).join("");
 }
 function showPure(id,i,el){ const z=PURE.find(x=>x.id===id).sizes[i]; const im=document.getElementById("pph-"+id); if(!im) return;
   im.src=z[2]; document.getElementById("pw-"+id).textContent=z[0];
@@ -995,7 +1039,7 @@ document.getElementById("deliv").addEventListener("click",e=>{
 function orderText(pay){
   const v=id=>document.getElementById(id).value.trim();
   let t="¡Hola Gran Marinero! 🧂⚓ Quiero hacer este pedido:\n\n";
-  cart.forEach(c=>{const inf=itemInfo(c.key); t+=`• ${c.q} x ${inf.nameEs} (${inf.size}) — ${money(inf.price*c.q)}\n`;});
+  cart.forEach(c=>{const inf=itemInfo(c.key); t+=`• ${c.q} x ${inf.nameEs} (${inf.size}) — ${money(inf.price*c.q)}${inf.of?" (oferta)":""}\n`;});
   t+=`\nSubtotal: ${money(subtotal())} MXN (${usd(subtotal())})\n`;
   t+=`Entrega: ${deliv==="nacional"?"Envío nacional por paquetería":"Entrega local"}\n`;
   if(v("fname")) t+=`Nombre: ${v("fname")}\n`;
@@ -1078,7 +1122,8 @@ function salHTML(p){
         <h1>${L(p.name)}</h1>
         <div class="sp-tags"><span>${p.heat?"🌶".repeat(p.heat)+" "+T("Picante","Spicy"):T("Sin picante","Not spicy")}</span>${p.order?`<span>${T("Sobre pedido · 3 días","Made to order · 3 days")}</span>`:''}<span>${T("Hecha en Cabo San Lucas","Made in Cabo San Lucas")}</span></div>
         <p>${L(p.desc)}</p>
-        <div class="sizes">${p.sizes.map((z,i)=>`<button class="${i===s?'on':''}" onclick="sel['${p.id}']=${i};renderSalt('${p.id}',true)">${z[0]}<b>${money(z[1])}</b><small class="usd">${usd(z[1])}</small></button>`).join("")}</div>
+        ${(()=>{const o=p.sizes.map(z=>z.of).find(Boolean); return o?`<div class="sp-of">🏷️ <b>${o.titulo}</b>${o.hasta?` · ${T("hasta el","until")} ${fechaTxt(o.hasta)}`:""}</div>`:""})()}
+        <div class="sizes">${p.sizes.map((z,i)=>`<button class="${i===s?'on':''}" onclick="sel['${p.id}']=${i};renderSalt('${p.id}',true)">${z[0]}${pz(z)}<small class="usd">${usd(z[1])}</small></button>`).join("")}</div>
         <button class="btn add ${p.dark?'dark':''}" onclick="addP('${p.id}');renderSalt('${p.id}',true)">${T("Agregar al carrito","Add to cart")}</button>
       </div>
     </div>
@@ -1116,10 +1161,39 @@ function closePromo(){ const el=document.getElementById("promo"); if(el) el.remo
 // ================= AJUSTES GUARDADOS + VISITAS + MODO VENDEDOR =================
 const DEF_PRECIOS = {}; [...P, ...PURE].forEach(p=>p.sizes.forEach((z,i)=>DEF_PRECIOS[p.id+"-"+i]=z[1]));
 const DEF_TC = TC, DEF_BANK = {...BANK};
+let OFERTAS = []; const BASE = {...DEF_PRECIOS};
+const hoyMx = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mazatlan"}).format(new Date());
+const ofertaVigente = (o,hoy) => o && o.activa!==false && (!o.desde||o.desde<=hoy) && (!o.hasta||o.hasta>=hoy);
+const fechaTxt = d => { try{ return new Date(d+"T12:00:00").toLocaleDateString(LANG==="en"?"en-US":"es-MX",{day:"numeric",month:"long"}); }catch(e){ return d; } };
+const nomKey = k => { const [id,i]=k.split("-"); const p=[...P,...PURE].find(x=>x.id===id); if(!p) return k; return (p.char||L(p.name))+(i!=null&&p.sizes[+i]?" "+p.sizes[+i][0]:""); };
+function irOfertas(){ if(curSalt){ curSalt=null; document.getElementById("salpage").classList.remove("on"); document.body.classList.remove("locked"); try{history.pushState(null,"","#ofertas")}catch(e){} }
+  closeCart(); closeProd(true); closeUse(); document.getElementById("ofertas").scrollIntoView({behavior:"smooth"}); }
+function renderOfertas(act){
+  const el=document.getElementById("ofertas"); if(!el) return; act=act||OFERTAS.filter(o=>ofertaVigente(o,hoyMx()));
+  const pill=document.getElementById("ofPill");
+  if(!act.length){ el.hidden=true; el.innerHTML=""; pill.hidden=true; document.body.classList.remove("has-pill"); return; }
+  clearInterval(window._ofRot); let ri=0; const pillTxt=()=>{ const o=act[ri%act.length]; pill.innerHTML=`<span class="of-pill-b">${o.tipo==="pct"?"-"+o.valor+"%":money(o.valor)}</span><span class="of-pill-t">${o.titulo}</span><span class="of-pill-v">${T("Ver","See")} →</span>`; ri++; };
+  pillTxt(); if(act.length>1) window._ofRot=setInterval(pillTxt,4000); pill.hidden=location.pathname==="/vendedor"; document.body.classList.toggle("has-pill",!pill.hidden);
+  el.hidden=false;
+  el.innerHTML=`<div class="of-wrap"><div class="of-h"><span class="of-tag">🏷️ ${T("Ofertas","Deals")}</span><h2>${T("Aprovecha nuestras ofertas","Grab our deals")}</h2></div>
+   <div class="of-list">${act.map(o=>{ const dias=o.hasta?Math.round((new Date(o.hasta+"T23:59:59")-Date.now())/864e5):null;
+     const quien=o.productos.includes("todos")?T("Toda la tienda","Whole store"):o.productos.map(nomKey).join(" · ");
+     const pid=(o.productos.find(k=>k!=="todos")||"").split("-")[0];
+     return `<a class="of-card" href="#${pid||'tienda'}" onclick="${pid&&P.some(x=>x.id===pid)?`showSalt('${pid}');return false`:"document.getElementById('tienda').scrollIntoView();return false"}">
+       <div class="of-big">${o.tipo==="pct"?`-${o.valor}%`:money(o.valor)}</div>
+       <div><b>${o.titulo}</b><small>${quien}</small>${o.hasta?`<em>${dias<=0?T("¡Último día!","Last day!"):T(`Termina en ${dias} día${dias===1?"":"s"}`,`Ends in ${dias} day${dias===1?"":"s"}`)} · ${T("hasta el","until")} ${fechaTxt(o.hasta)}</em>`:""}</div></a>`; }).join("")}</div></div>`;
+}
 const fmtClabe = c => c.replace(/^(\d{3})(\d{3})(\d+)$/,"$1 $2 $3");
 function aplicarAjustes(c){
   c = c || {};
-  [...P, ...PURE].forEach(p=>p.sizes.forEach((z,i)=>{ const v=c.precios&&c.precios[p.id+"-"+i]; z[1]=Number.isFinite(v)&&v>0?v:DEF_PRECIOS[p.id+"-"+i]; }));
+  OFERTAS = Array.isArray(c.ofertas)?c.ofertas:[];
+  const hoy=hoyMx(), act=OFERTAS.filter(o=>ofertaVigente(o,hoy));
+  [...P, ...PURE].forEach(p=>p.sizes.forEach((z,i)=>{ const k=p.id+"-"+i, v=c.precios&&c.precios[k]; const base=Number.isFinite(v)&&v>0?v:DEF_PRECIOS[k];
+    BASE[k]=base; let best=base, bo=null;
+    act.forEach(o=>{ if(!(o.productos.includes("todos")||o.productos.includes(k)||o.productos.includes(p.id))) return;
+      const n=o.tipo==="pct"?Math.round(base*(100-o.valor)/100):Math.round(o.valor); if(n>0&&n<best){best=n;bo=o;} });
+    z[1]=best; z.o=bo?base:0; z.of=bo; }));
+  renderOfertas(act);
   TC = Number.isFinite(c.tc)&&c.tc>0 ? c.tc : DEF_TC;
   BANK.banco = c.banco||DEF_BANK.banco; BANK.titular = c.titular||DEF_BANK.titular; BANK.clabe = c.clabe||DEF_BANK.clabe; CLABE = BANK.clabe;
   document.getElementById("bkBanco").textContent=BANK.banco; document.getElementById("bkTitular").textContent=BANK.titular; document.getElementById("bkClabe").textContent=fmtClabe(BANK.clabe);
@@ -1127,7 +1201,7 @@ function aplicarAjustes(c){
   if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd);
 }
 const enWeb = /^(www\.)?granmarinero\.(com|vercel\.app)$/.test(location.hostname) || /\.vercel\.app$/.test(location.hostname);
-if(enWeb) fetch("/api/ajustes").then(r=>r.ok?r.json():{}).then(c=>{ if(c&&(c.precios||c.tc||c.clabe)) aplicarAjustes(c); }).catch(()=>{});
+if(enWeb) fetch("/api/ajustes").then(r=>r.ok?r.json():{}).then(c=>{ if(c&&(c.precios||c.tc||c.clabe||c.ofertas)) aplicarAjustes(c); }).catch(()=>{});
 
 // Visitas: solo en la página publicada, de personas, una vez por sesión, y nunca desde el aparato del vendedor.
 function esMio(){ try{return localStorage.getItem("gm_yo")==="1"}catch(e){return false} }
@@ -1178,10 +1252,11 @@ async function vndVisitas(){
 }
 function vndPanel(){
   try{ localStorage.setItem("gm_yo","1"); }catch(e){}
-  const fila=(p,i,z)=>`<label class="vnd-p"><span>${z[0]}</span><i>$</i><input type="number" min="1" max="100000" step="1" data-k="${p.id}-${i}" value="${z[1]}"><small data-u="${p.id}-${i}">${usd(z[1])}</small></label>`;
+  const fila=(p,i,z)=>`<label class="vnd-p"><span>${z[0]}</span><i>$</i><input type="number" min="1" max="100000" step="1" data-k="${p.id}-${i}" value="${BASE[p.id+"-"+i]}"><small data-u="${p.id}-${i}">${usd(BASE[p.id+"-"+i])}</small></label>`;
   const prod=p=>`<div class="vnd-prod" style="--c:${p.color||'#0f4c6e'}">${p.img?`<img src="${p.img}" alt="">`:`<div class="vnd-ic">${p.ic||"🧂"}</div>`}<div><b>${p.char||L(p.name)}</b><small>${p.char?L(p.name):""}</small><div class="vnd-ps">${p.sizes.map((z,i)=>fila(p,i,z)).join("")}</div></div></div>`;
-  vndShell(`<div class="vnd-tabs"><button class="on" data-t="precios">💲 Precios</button><button data-t="pago">🏦 Dólar y pago</button><button data-t="vis">📊 Visitas</button><button data-t="salir" class="vnd-out">Salir</button></div>
+  vndShell(`<div class="vnd-tabs"><button class="on" data-t="precios">💲 Precios</button><button data-t="ofertas">🏷️ Ofertas</button><button data-t="pago">🏦 Dólar y pago</button><button data-t="vis">📊 Visitas</button><button data-t="salir" class="vnd-out">Salir</button></div>
    <section class="vnd-card" data-p="precios"><h3>Sazonadores</h3>${P.map(prod).join("")}<h3>Sal pura de mar</h3>${PURE.map(prod).join("")}</section>
+   <section class="vnd-card" data-p="ofertas" hidden><div id="vndOf"></div></section>
    <section class="vnd-card" data-p="pago" hidden><h3>Tipo de cambio</h3><label class="vnd-f">Pesos por dólar<input type="number" id="vTc" min="5" max="50" step="0.01" value="${TC}"></label>
      <h3>Datos para transferencia</h3><label class="vnd-f">Banco<input id="vBanco" maxlength="40" value="${BANK.banco}"></label><label class="vnd-f">Titular<input id="vTitular" maxlength="80" value="${BANK.titular}"></label>
      <label class="vnd-f">CLABE interbancaria (18 dígitos)<input id="vClabe" inputmode="numeric" maxlength="22" value="${fmtClabe(BANK.clabe)}"></label><p class="vnd-mut" id="vClabeOk"></p></section>
@@ -1196,21 +1271,71 @@ function vndPanel(){
   const clabeOk=c=>{ if(!/^\d{18}$/.test(c)) return false; const w=[3,7,1]; let s=0; for(let i=0;i<17;i++) s+=(Number(c[i])*w[i%3])%10; return (10-(s%10))%10===Number(c[17]); };
   const chkClabe=()=>{ const c=document.getElementById("vClabe").value.replace(/\D/g,""), m=document.getElementById("vClabeOk");
     m.textContent = c.length<18?`Faltan ${18-c.length} dígitos.`: clabeOk(c)?"✓ CLABE válida":"✗ Esa CLABE no es válida: revisa los números."; m.className="vnd-mut "+(clabeOk(c)?"ok":"bad"); return clabeOk(c); };
-  chkClabe();
+  chkClabe(); VOF=JSON.parse(JSON.stringify(OFERTAS)); vndOfertas();
   document.getElementById("vndSave").onclick=async()=>{
     const m=document.getElementById("vndMsg"), precios={}; let bad=null;
     el.querySelectorAll("[data-k]").forEach(i=>{ const n=Math.round(Number(i.value)); if(!(n>=1&&n<=100000)) bad=i; else precios[i.dataset.k]=n; });
     if(bad){ bad.focus(); m.textContent="Revisa ese precio."; return; }
     if(!chkClabe()){ el.querySelector('[data-t="pago"]').click(); m.textContent="La CLABE no es válida."; return; }
-    const body={precios, tc:Number(document.getElementById("vTc").value), banco:document.getElementById("vBanco").value, titular:document.getElementById("vTitular").value, clabe:document.getElementById("vClabe").value.replace(/\D/g,"")};
+    const body={precios, ofertas:VOF, tc:Number(document.getElementById("vTc").value), banco:document.getElementById("vBanco").value, titular:document.getElementById("vTitular").value, clabe:document.getElementById("vClabe").value.replace(/\D/g,"")};
     m.textContent="Guardando…";
     try{ const r=await vndAPI("/api/ajustes",{method:"POST",body:JSON.stringify(body)});
       if(r.status===401) return vndLogin("Tu sesión terminó. Entra otra vez.");
-      if(!r.ok){ const j=await r.json().catch(()=>({})); m.textContent="No se guardó: "+({tc:"tipo de cambio fuera de rango",banco:"falta el banco",titular:"falta el titular",clabe:"CLABE no válida",precio:"un precio no es válido"}[j.error]||"intenta de nuevo"); return; }
+      if(!r.ok){ const j=await r.json().catch(()=>({})); m.textContent="No se guardó: "+({oferta:"revisa las ofertas",tc:"tipo de cambio fuera de rango",banco:"falta el banco",titular:"falta el titular",clabe:"CLABE no válida",precio:"un precio no es válido"}[j.error]||"intenta de nuevo"); return; }
       aplicarAjustes(await r.json()); m.textContent="✓ Guardado. La tienda ya muestra los cambios.";
     }catch(_){ m.textContent="No se pudo conectar."; }
   };
 }
+
+// ----- Ofertas en el modo vendedor -----
+let VOF=[], ofEdit=null;
+function vndOfertas(){
+  const box=document.getElementById("vndOf"); if(!box) return; const hoy=hoyMx();
+  const estado=o=>o.activa===false?["Pausada","pa"]:(o.hasta&&o.hasta<hoy)?["Terminada","fin"]:(o.desde&&o.desde>hoy)?["Programada","pro"]:["Activa","on"];
+  const opts=[...P.map(p=>({k:p.id,n:p.char+" (todos los tamaños)"})),...P.flatMap(p=>p.sizes.map((z,i)=>({k:p.id+"-"+i,n:p.char+" "+z[0]}))),...PURE.flatMap(p=>p.sizes.map((z,i)=>({k:p.id+"-"+i,n:L(p.name)+" "+z[0]})))];
+  const o=ofEdit!=null?VOF[ofEdit]:{titulo:"",tipo:"pct",valor:10,productos:[],desde:hoy,hasta:"",activa:true};
+  box.innerHTML=`<h3>Ofertas</h3><p class="vnd-mut">Las ofertas activas cambian el precio en toda la tienda, salen con el precio anterior tachado y aparecen en una sección de ofertas arriba de la tienda. Se activan y terminan solas según las fechas.</p>
+   ${VOF.length?`<div class="vof-list">${VOF.map((x,i)=>{const [e,c]=estado(x); return `<div class="vof"><div><b>${x.titulo}</b><span class="vof-st ${c}">${e}</span><small>${x.tipo==="pct"?"-"+x.valor+"%":"Precio "+money(x.valor)} · ${x.productos.includes("todos")?"Toda la tienda":x.productos.map(nomKey).join(", ")}${x.desde||x.hasta?` · ${x.desde?fechaTxt(x.desde):"hoy"} → ${x.hasta?fechaTxt(x.hasta):"sin fin"}`:""}</small></div>
+     <div class="vof-b"><button type="button" data-a="pausa" data-i="${i}">${x.activa===false?"Activar":"Pausar"}</button><button type="button" data-a="edit" data-i="${i}">Editar</button><button type="button" data-a="del" data-i="${i}" class="del">Borrar</button></div></div>`}).join("")}</div>`:'<p class="vnd-mut">Todavía no hay ofertas.</p>'}
+   <h4>${ofEdit!=null?"Editar oferta":"Nueva oferta"}</h4>
+   <div class="vof-form">
+    <label class="vnd-f">Nombre de la oferta<input id="ofT" maxlength="60" placeholder="Ej. Promo Sashimi Fest" value="${(o.titulo||"").replace(/"/g,"&quot;")}"></label>
+    <div class="vof-row"><label class="vnd-f">Tipo<select id="ofTipo"><option value="pct" ${o.tipo==="pct"?"selected":""}>% de descuento</option><option value="precio" ${o.tipo==="precio"?"selected":""}>Precio especial ($)</option></select></label>
+     <label class="vnd-f"><span id="ofVL">${o.tipo==="pct"?"Descuento (%)":"Precio de oferta ($)"}</span><input id="ofV" type="number" min="1" step="1" value="${o.valor}"></label></div>
+    <div class="vof-row"><label class="vnd-f">Empieza<input id="ofD" type="date" value="${o.desde||""}"></label><label class="vnd-f">Termina (opcional)<input id="ofH" type="date" value="${o.hasta||""}"></label></div>
+    <div class="vnd-f">¿A qué productos aplica?</div>
+    <label class="vof-chk all"><input type="checkbox" value="todos" ${o.productos.includes("todos")?"checked":""}> <b>Toda la tienda</b></label>
+    <div class="vof-chks">${opts.map(x=>`<label class="vof-chk"><input type="checkbox" value="${x.k}" ${o.productos.includes(x.k)?"checked":""}> ${x.n}</label>`).join("")}</div>
+    <p class="vnd-mut" id="ofPrev"></p>
+    <div class="vof-acts">${ofEdit!=null?'<button type="button" class="vnd-link" id="ofCancel">Cancelar</button>':""}<button type="button" class="btn btn-dark" id="ofAdd">${ofEdit!=null?"Actualizar oferta":"Agregar oferta"}</button></div>
+    <p class="vnd-mut">Después de agregar o cambiar ofertas, dale <b>Guardar cambios</b> para publicarlas.</p>
+   </div>`;
+  const leer=()=>{ const prods=[...box.querySelectorAll(".vof-chk input:checked")].map(i=>i.value);
+    return {titulo:document.getElementById("ofT").value.trim(),tipo:document.getElementById("ofTipo").value,valor:Math.round(Number(document.getElementById("ofV").value)),
+      productos:prods.includes("todos")?["todos"]:prods,desde:document.getElementById("ofD").value,hasta:document.getElementById("ofH").value,activa:o.activa!==false}; };
+  const prev=()=>{ const x=leer(), el=document.getElementById("ofPrev"); const k=x.productos[0]; if(!k){ el.textContent="Elige al menos un producto."; return; }
+    const kk=k==="todos"?"medusa-0":(k.includes("-")?k:k+"-0"), base=BASE[kk]||0, n=x.tipo==="pct"?Math.round(base*(100-x.valor)/100):x.valor;
+    el.innerHTML=`Ejemplo: ${nomKey(kk)} pasa de ${money(base)} a <b>${money(n)}</b>${n>=base?' <span style="color:#c0254a">(no es más barato que el precio normal)</span>':""}`; };
+  box.oninput=e=>{ if(e.target.id==="ofTipo") document.getElementById("ofVL").textContent=e.target.value==="pct"?"Descuento (%)":"Precio de oferta ($)";
+    if(e.target.matches(".vof-chk.all input")&&e.target.checked) box.querySelectorAll(".vof-chks input").forEach(i=>i.checked=false);
+    if(e.target.matches(".vof-chks input")&&e.target.checked) box.querySelector(".vof-chk.all input").checked=false; prev(); };
+  prev();
+  box.onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.a==="del"){ if(!b.dataset.ok){ b.dataset.ok=1; b.textContent="¿Seguro?"; return; } VOF.splice(+b.dataset.i,1); ofEdit=null; return vndOfertas(); }
+    if(b.dataset.a==="pausa"){ VOF[+b.dataset.i].activa=VOF[+b.dataset.i].activa===false; return vndOfertas(); }
+    if(b.dataset.a==="edit"){ ofEdit=+b.dataset.i; vndOfertas(); document.getElementById("ofT").focus(); return; }
+    if(b.id==="ofCancel"){ ofEdit=null; return vndOfertas(); }
+    if(b.id==="ofAdd"){ const x=leer(), el=document.getElementById("ofPrev");
+      if(x.titulo.length<2) return el.textContent="Ponle un nombre a la oferta.";
+      if(!x.productos.length) return el.textContent="Elige al menos un producto.";
+      if(x.tipo==="pct"&&!(x.valor>=1&&x.valor<=90)) return el.textContent="El descuento debe ser de 1% a 90%.";
+      if(x.tipo==="precio"&&!(x.valor>=1&&x.valor<=100000)) return el.textContent="Revisa el precio de oferta.";
+      if(x.desde&&x.hasta&&x.hasta<x.desde) return el.textContent="La fecha de fin es antes del inicio.";
+      if(ofEdit!=null) VOF[ofEdit]={...VOF[ofEdit],...x}; else { if(VOF.length>=20) return el.textContent="Máximo 20 ofertas."; VOF.push({id:Date.now().toString(36),...x}); }
+      ofEdit=null; vndOfertas(); document.getElementById("vndMsg").textContent="Oferta lista. Dale Guardar cambios para publicarla."; }
+  };
+}
+
 if(VND){
   if(!enWeb) vndShell('<div class="vnd-card"><p>El modo vendedor funciona en la página publicada (granmarinero.vercel.app/vendedor).</p></div>');
   else vndAPI("/api/vendedor").then(r=>r.json()).then(j=>{ if(j.ok) vndPanel(); else vndLogin(j.falta?"Falta configurar el modo vendedor en Vercel: "+(j.falta==="base"?"conectar la base de datos (Storage → Upstash Redis).":"crear la variable GM_VENDEDOR_CLAVE."):""); }).catch(()=>vndLogin("No se pudo conectar."));

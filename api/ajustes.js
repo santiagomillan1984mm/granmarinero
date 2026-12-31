@@ -40,6 +40,18 @@ module.exports = async (req, res) => {
       if (!banco) return res.status(400).json({ error: "banco" });
       if (!titular) return res.status(400).json({ error: "titular" });
       if (!clabeOk(clabe)) return res.status(400).json({ error: "clabe" });
+      const of = Array.isArray(x.ofertas) ? x.ofertas : [];
+      if (of.length > 20) return res.status(400).json({ error: "oferta" });
+      const fecha = (d) => d === "" || d == null ? "" : (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
+      c.ofertas = [];
+      for (const o of of) {
+        const titulo = texto(o && o.titulo, 60), tipo = o && o.tipo, valor = Math.round(Number(o && o.valor));
+        const prods = Array.isArray(o && o.productos) ? o.productos.filter((k) => k === "todos" || /^[a-z]{2,20}(-\d)?$/.test(k)).slice(0, 60) : [];
+        const desde = fecha(o.desde), hasta = fecha(o.hasta);
+        if (!titulo || !["pct", "precio"].includes(tipo) || !prods.length || desde === null || hasta === null ||
+            (tipo === "pct" ? !(valor >= 1 && valor <= 90) : !(valor >= 1 && valor <= 100000)) || (desde && hasta && hasta < desde)) return res.status(400).json({ error: "oferta" });
+        c.ofertas.push({ id: String(o.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 20) || Date.now().toString(36), titulo, tipo, valor, productos: prods, desde, hasta, activa: o.activa !== false });
+      }
       Object.assign(c, { banco, titular, clabe, cambio: Date.now() });
       await b.db1(["SET", LLAVE, JSON.stringify(c)]);
       return res.status(200).json(c);
