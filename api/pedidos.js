@@ -1,6 +1,6 @@
 // Pedidos de la tienda.
 // POST (público) {items:[{k,q,n,s,p}], cliente:{nombre,tel,ciudad,dir}, entrega, pago, total} -> {folio}
-// GET (vendedor) -> últimos pedidos.  POST {folio, estado} (vendedor) -> cambia el estado.
+// GET (vendedor) -> últimos pedidos.  POST {folio, estado} (vendedor) -> cambia el estado.  POST {folio, borrar:true} (vendedor) -> lo elimina.
 const b = require("./_base");
 const ESTADOS = ["nuevo", "pagado", "enviado", "entregado", "cancelado"];
 const txt = (x, max) => String(x == null ? "" : x).replace(/[<>]/g, "").trim().slice(0, max);
@@ -18,6 +18,16 @@ module.exports = async (req, res) => {
     }
     if (req.method !== "POST") return res.status(405).end();
     if (!b.origenOk(req)) return res.status(403).json({ error: "origen" });
+    if (x.borrar) {
+      if (!await b.esVendedor(req)) return res.status(401).json({ error: "sesion" });
+      if (!/^GM-\d{1,6}$/.test(x.folio || "")) return res.status(400).json({ error: "datos" });
+      await b.db([["DEL", "gm:pedido:" + x.folio], ["LREM", "gm:pedidos", 0, x.folio]]);
+      // El contador vuelve al número del último pedido que queda (si no queda ninguno, el siguiente será GM-0001).
+      const quedan = (await b.db1(["LRANGE", "gm:pedidos", 0, 499])) || [];
+      const max = quedan.reduce((m, f) => Math.max(m, Number(String(f).slice(3)) || 0), 0);
+      await b.db1(["SET", "gm:pedido:seq", String(max)]);
+      return res.status(200).json({ ok: true, siguiente: "GM-" + String(max + 1).padStart(4, "0") });
+    }
     if (x.estado) {
       if (!await b.esVendedor(req)) return res.status(401).json({ error: "sesion" });
       if (!ESTADOS.includes(x.estado) || !/^GM-\d{1,6}$/.test(x.folio || "")) return res.status(400).json({ error: "datos" });
