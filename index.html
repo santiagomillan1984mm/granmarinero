@@ -1059,7 +1059,7 @@ document.getElementById("deliv").addEventListener("click",e=>{
 });
 function orderText(pay){
   const v=id=>document.getElementById(id).value.trim();
-  let t="¡Hola Gran Marinero! 🧂⚓ Quiero hacer este pedido:\n\n";
+  let t="¡Hola Gran Marinero! Quiero hacer este pedido:\n\n";
   cart.forEach(c=>{const inf=itemInfo(c.key); t+=`• ${c.q} x ${inf.nameEs} (${inf.size}) — ${money(inf.price*c.q)}${inf.of?" (oferta)":""}\n`;});
   t+=`\nSubtotal: ${money(subtotal())} MXN (${usd(subtotal())})\n`;
   t+=`Entrega: ${deliv==="nacional"?"Envío nacional por paquetería":"Entrega local"}\n`;
@@ -1090,7 +1090,7 @@ function copyClabe(btn){ const done=()=>{btn.textContent=T("¡Copiada!","Copied!
   try{ navigator.clipboard.writeText(CLABE).then(done,()=>{btn.textContent=CLABE}); }catch(e){ btn.textContent=CLABE; } }
 function sendBank(){
   if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
-  track("tr"); goWA(orderText("Transferencia a "+BANK.banco+" (CLABE "+CLABE+"). Adjunto mi comprobante 🧾"));
+  track("tr"); goWA(orderText("Transferencia a "+BANK.banco+" (CLABE "+CLABE+"). Adjunto mi comprobante."));
 }
 function openCart(){ document.getElementById("drawer").classList.add("on"); document.getElementById("overlay").classList.add("on"); }
 function closeCart(){ document.getElementById("drawer").classList.remove("on"); document.getElementById("overlay").classList.remove("on"); }
