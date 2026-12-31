@@ -406,6 +406,20 @@ body.locked{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.sp-art{animation:none}}
 
+
+/* FOTOS SAL PURA */
+.pcard.has-ph{padding:0;overflow:hidden}
+.pph{position:relative;aspect-ratio:4/5;background:#e9dcc2;overflow:hidden}
+.pph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.pw{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:.06em;padding:.3em .8em;border-radius:999px}
+.pcard .pb{display:flex;flex-direction:column;flex:1}
+.pcard.has-ph .pb{padding:22px 24px 24px}
+.opt.pick{cursor:pointer;padding-left:.5em}
+.opt.pick img{width:40px;height:52px;object-fit:cover;border-radius:8px;flex:none}
+.opt.pick span{flex:1}
+.opt.on{border-color:var(--sea);background:#eef5f9}
+@media(max-width:700px){.pph{aspect-ratio:1}}
+
 /* CART */
 .overlay{position:fixed;inset:0;background:rgba(4,14,26,.55);opacity:0;pointer-events:none;transition:.25s;z-index:55}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -688,8 +702,8 @@ const P = [
     [{es:"Papas y vegetales rostizados",en:"Roasted potatoes and veggies"},{es:"Papas cambray, champiñones, zanahorias y vegetales al horno o a la parrilla.",en:"Baby potatoes, mushrooms, carrots and veggies, roasted or grilled."}]]}
 ];
 const PURE = [
-  {id:"flor", ic:"💎", name:{es:"Flor de sal",en:"Fleur de sel"}, desc:{es:"Los cristales más finos de la salina, crujientes y delicados. Úsala para terminar platillos.",en:"The finest crystals from the salt flats, crisp and delicate. Use it to finish dishes."}, sizes:[["250 g",120],["500 g",170],["1 kg",350]]},
-  {id:"cuyutlan", ic:"🌊", name:{es:"Sal Marina Gourmet de Cuyutlán",en:"Cuyutlán Gourmet Sea Salt"}, desc:{es:"Sal de mar natural de Colima para cocinar y consumir todos los días: en tu mesa, guisos, sopas, carnes y ensaladas. Sabor limpio y natural.",en:"Natural sea salt from Colima for everyday cooking and eating: at the table, in stews, soups, meats and salads. Clean, natural flavor."}, sizes:[["1 kg",200]]},
+  {id:"flor", ic:"💎", name:{es:"Flor de sal",en:"Fleur de sel"}, desc:{es:"Los cristales más finos de la salina, crujientes y delicados. Úsala para terminar platillos.",en:"The finest crystals from the salt flats, crisp and delicate. Use it to finish dishes."}, sizes:[["250 g",120,"img/sal/flor-250.jpg"],["500 g",170,"img/sal/flor-500.jpg"],["1 kg",350,"img/sal/flor-1kg.jpg"]]},
+  {id:"cuyutlan", ic:"🌊", name:{es:"Sal Marina Gourmet de Cuyutlán",en:"Cuyutlán Gourmet Sea Salt"}, desc:{es:"Sal de mar natural de Colima para cocinar y consumir todos los días: en tu mesa, guisos, sopas, carnes y ensaladas. Sabor limpio y natural.",en:"Natural sea salt from Colima for everyday cooking and eating: at the table, in stews, soups, meats and salads. Clean, natural flavor."}, sizes:[["1 kg",200,"img/sal/cuyutlan-1kg.jpg"]]},
   {id:"costal", ic:"🧺", name:{es:"Costales de sal de Colima",en:"Colima salt sacks"}, desc:{es:"Para restaurantes, negocios o quien la usa en cantidad.",en:"For restaurants, businesses or anyone who uses it in bulk."}, sizes:[["10 kg",600],["25 kg",950],["50 kg",1400]]}
 ];
 
@@ -798,7 +812,7 @@ const sel = {};
 function itemInfo(key){
   const [id,i]=key.split("-"); const p=P.find(x=>x.id===id);
   if(p){ const z=p.sizes[+i]; return z&&{name:p.char+" · "+L(p.name), nameEs:p.char+" · "+p.name.es, size:z[0], price:z[1], img:p.img}; }
-  const q=PURE.find(x=>x.id===id); if(q){ const z=q.sizes[+i]; return z&&{name:L(q.name), nameEs:q.name.es, size:z[0], price:z[1], img:null}; }
+  const q=PURE.find(x=>x.id===id); if(q){ const z=q.sizes[+i]; return z&&{name:L(q.name), nameEs:q.name.es, size:z[0], price:z[1], img:z[2]||null}; }
   return null;
 }
 cart = cart.filter(c=>itemInfo(c.key));
@@ -839,9 +853,14 @@ document.getElementById("filters").addEventListener("click",e=>{
   curF=b.dataset.f; renderGrid(curF);
 });
 function renderPure(){
-  document.getElementById("pure").innerHTML = PURE.map(p=>`<div class="pcard"><div class="ic">${p.ic}</div><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
-    <div class="opts">${p.sizes.map((z,i)=>`<div class="opt"><span>${z[0]} · <b>${money(z[1])}</b> <small class="usd">${usd(z[1])}</small></span><button onclick="addPure('${p.id}',${i})" aria-label="${T("Agregar","Add")}">+</button></div>`).join("")}</div></div>`).join("");
+  document.getElementById("pure").innerHTML = PURE.map(p=>{const ph=p.sizes.find(z=>z[2]); return `<div class="pcard ${ph?'has-ph':''}" data-id="${p.id}">
+    ${ph?`<div class="pph"><img src="${ph[2]}" alt="${L(p.name)}" id="pph-${p.id}"><span class="pw" id="pw-${p.id}">${ph[0]}</span></div>`:`<div class="ic">${p.ic}</div>`}
+    <div class="pb"><h3>${L(p.name)}</h3><p>${L(p.desc)}</p>
+    <div class="opts">${p.sizes.map((z,i)=>`<div class="opt ${z[2]?'pick':''} ${z[2]&&z===ph?'on':''}" ${z[2]?`onclick="showPure('${p.id}',${i},this)"`:''}>${z[2]?`<img src="${z[2]}" alt="">`:''}<span>${z[0]} · <b>${money(z[1])}</b> <small class="usd">${usd(z[1])}</small></span><button onclick="event.stopPropagation();addPure('${p.id}',${i})" aria-label="${T("Agregar","Add")}">+</button></div>`).join("")}</div></div></div>`}).join("");
 }
+function showPure(id,i,el){ const z=PURE.find(x=>x.id===id).sizes[i]; const im=document.getElementById("pph-"+id); if(!im) return;
+  im.src=z[2]; document.getElementById("pw-"+id).textContent=z[0];
+  el.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===el)); }
 function add(key){
   const it = cart.find(c=>c.key===key);
   if(it) it.q++; else cart.push({key,q:1});
