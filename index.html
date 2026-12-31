@@ -446,6 +446,41 @@ body.has-promo nav{top:40px}
 body.has-promo .salpage{top:40px}
 @media(max-width:600px){.promo{height:50px;font-size:.74rem;letter-spacing:.05em;padding:0 38px}.promo-t{white-space:normal;line-height:1.15}body.has-promo nav,body.has-promo .salpage{top:50px}}
 
+
+/* MODO VENDEDOR */
+.vnd{position:fixed;inset:0;z-index:90;background:#eef2f5;overflow-y:auto;color:var(--ink)}
+.vnd-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--navy);color:#fff}
+.vnd-bar img{height:34px;width:auto}.vnd-bar b{font-family:"Big Shoulders Display",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.vnd-ver{margin-left:auto;color:#cfe0ee;font-size:.9rem}
+.vnd-in{max-width:820px;margin:0 auto;padding:18px 14px 110px}
+.vnd-card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(7,26,46,.06)}
+.vnd-card h3{font-family:"Zilla Slab",serif;font-size:1.3rem;margin:6px 0 12px}.vnd-card h4{margin:16px 0 6px;font-size:.95rem}
+.vnd-login{max-width:380px;margin:8vh auto}.vnd-login h2{font-family:"Zilla Slab",serif;margin-bottom:14px}
+.vnd-login label,.vnd-f{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:12px}
+.vnd-login input,.vnd-f input{display:block;width:100%;margin-top:4px;padding:.7em .9em;border:1px solid #cdd8e0;border-radius:10px;font:inherit;color:var(--ink)}
+.vnd-login .btn{width:100%;justify-content:center}
+.vnd-msg,.vnd-mut{font-size:.85rem;color:var(--muted);margin-top:8px}.vnd-mut.ok{color:#1d8a4a}.vnd-mut.bad{color:#c0254a}
+.vnd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.vnd-tabs button{border:1.5px solid #cdd8e0;background:#fff;border-radius:999px;padding:.5em 1em;font:600 .9rem "DM Sans";cursor:pointer;color:var(--navy)}
+.vnd-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.vnd-tabs .vnd-out{margin-left:auto;color:#c0254a}
+.vnd-prod{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid #eef2f5;align-items:start}
+.vnd-prod img,.vnd-ic{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#f3ece0;display:grid;place-items:center;font-size:1.6rem}
+.vnd-prod b{color:var(--c)}.vnd-prod small{display:block;color:var(--muted);font-size:.8rem}
+.vnd-ps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.vnd-p{display:flex;align-items:center;gap:4px;border:1px solid #cdd8e0;border-radius:10px;padding:4px 8px;font-size:.85rem}
+.vnd-p span{font-weight:700;min-width:44px}.vnd-p i{font-style:normal;color:var(--muted)}
+.vnd-p input{width:78px;border:0;font:600 1rem "DM Sans";padding:4px 2px;outline:none}.vnd-p small{display:inline;color:var(--muted);font-size:.72rem}
+.vnd-save{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 18px;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.vnd-save[hidden]{display:none}
+.vnd-save span{font-size:.88rem;color:var(--muted)}
+.vnd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vnd-stat{background:#f3f8fb;border-radius:12px;padding:12px;text-align:center}.vnd-stat small{display:block;font-weight:600;color:var(--muted)}
+.vnd-stat b{display:block;font-size:2rem;color:var(--navy);font-family:"Zilla Slab",serif}.vnd-stat span{font-size:.8rem;color:var(--muted)}.vnd-stat em{display:block;font-style:normal;font-size:.74rem;color:var(--muted);margin-top:6px}
+.vnd-chips{display:flex;flex-wrap:wrap;gap:6px}.vnd-chip{background:#eef2f5;border-radius:999px;padding:.3em .8em;font-size:.85rem}
+.vnd-ult{font-size:.82rem;padding:4px 0;border-bottom:1px dashed #e3e9ee}
+.vnd-link{background:none;border:0;color:#c0254a;text-decoration:underline;cursor:pointer;margin-top:14px;font:inherit;font-size:.85rem}
+@media(max-width:600px){.vnd-stats{grid-template-columns:1fr}.vnd-p input{width:64px}}
+
 /* CART */
 .overlay{position:fixed;inset:0;background:rgba(4,14,26,.55);opacity:0;pointer-events:none;transition:.25s;z-index:55}
 .overlay.on{opacity:1;pointer-events:auto}
@@ -581,7 +616,7 @@ body.has-promo .salpage{top:40px}
     <div class="ship-grid">
       <div class="scard"><div class="ic">📦</div><h3>Envío nacional</h3><p>Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.</p></div>
       <div class="scard"><div class="ic">🛵</div><h3>Entrega local</h3><p>Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.</p></div>
-      <div class="scard"><div class="ic">🏦</div><h3>Transferencia bancaria</h3><p>Paga por transferencia o depósito a nuestra cuenta Banorte y mándanos tu comprobante por WhatsApp.</p></div>
+      <div class="scard"><div class="ic">🏦</div><h3>Transferencia bancaria</h3><p>Paga por transferencia o depósito a nuestra cuenta y mándanos tu comprobante por WhatsApp.</p></div>
       <div class="scard"><div class="ic">💬</div><h3>Pedido por WhatsApp</h3><p>Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.</p></div>
     </div>
   </div>
@@ -644,9 +679,9 @@ body.has-promo .salpage{top:40px}
     </div>
     <div class="bank" id="bank" hidden>
       <div class="bank-h">Datos para transferencia</div>
-      <div class="bank-r"><span>Banco</span><b>Banorte</b></div>
-      <div class="bank-r"><span>Titular</span><b>Luis Mario Oseguera Larios</b></div>
-      <div class="bank-r"><span>CLABE</span><b class="clabe">072 041 013998058614</b><button type="button" class="copy" onclick="copyClabe(this)">Copiar</button></div>
+      <div class="bank-r"><span>Banco</span><b id="bkBanco">Banorte</b></div>
+      <div class="bank-r"><span>Titular</span><b id="bkTitular">Luis Mario Oseguera Larios</b></div>
+      <div class="bank-r"><span>CLABE</span><b class="clabe" id="bkClabe">072 041 013998058614</b><button type="button" class="copy" onclick="copyClabe(this)">Copiar</button></div>
       <div class="bank-r"><span>Monto</span><b id="bankAmt">$0</b></div>
       <p class="bank-n">Al terminar tu transferencia, envíanos tu pedido y el comprobante por WhatsApp. El envío se cotiza aparte según tu código postal.</p>
       <button class="btn btn-wa" onclick="sendBank()">💬 Enviar pedido y comprobante</button>
@@ -665,8 +700,10 @@ body.has-promo .salpage{top:40px}
 
 <script>
 const WA = "526121500792";
-const CLABE = "072041013998058614";
-const TC = 18; // pesos por dólar
+// Valores por defecto. Lo que el vendedor guarde en /vendedor los reemplaza al cargar la página.
+const BANK = {banco:"Banorte", titular:"Luis Mario Oseguera Larios", clabe:"072041013998058614"};
+let CLABE = BANK.clabe;
+let TC = 18; // pesos por dólar
 
 const P = [
   {id:"medusa", char:"Medusa Gran Roja", color:"#c0254a", img:"img/medusa.jpg", heat:0, order:true, tags:["mariscos","bebidas"],
@@ -816,7 +853,7 @@ let LANG="es";
 try{ LANG = localStorage.getItem("gm_lang") || ((navigator.language||"").toLowerCase().startsWith("en")?"en":"es"); }catch(e){}
 const L = o => (o && typeof o==="object") ? (o[LANG]||o.es) : o;
 const T = (es,en) => LANG==="en"?en:es;
-const EN = {"Nosotros": "About", "Sazonadores": "Seasonings", "Sal pura": "Sea salt", "Recetas": "Recipes", "Envíos": "Shipping", "🛒 Carrito": "🛒 Cart", "Sumérgete a un mar de sabores": "Dive into a sea of flavors", "Seis sazonadores artesanales hechos con sal de mar, para mariscos, carnes, fruta y cócteles.": "Six handcrafted sea salt seasonings for seafood, meat, fruit and cocktails.", "Ver sabores →": "See flavors →", "Cómo usarlas": "How to use them", "Artesanal": "Handcrafted", "Ingredientes naturales": "Natural ingredients", "Envíos a todo México": "Shipping across Mexico", "Sabor con alma del mar": "Flavor with a sea soul", "Una tripulación de sabores": "A crew of flavors", "Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.": "Every Gran Marinero jar has its own sea character: a jellyfish, a sea dragon, a coral, a devil fish, Cthulhu and a vaquita porpoise; all start with sea salt, blended with real Mexican ingredients.", "Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.": "Use them on ceviche, aguachile, steaks and fruit, or to rim your mezcal or michelada. One pinch and the dish tastes different.", "sabores únicos": "unique flavors", "Verlos →": "See them →", "artesanal, hecho a mano": "handcrafted", "Ver recetas →": "See recipes →", "estados con envío": "states we ship to", "Ver envíos →": "See shipping →", "Entrega local →": "Local delivery →", "Tienda": "Shop", "Elige tu sazonador": "Choose your seasoning", "Toca un sabor para ver tamaños, precio y cómo usarlo.": "Tap a flavor to see sizes, price and how to use it.", "Todos": "All", "Picantes": "Spicy", "Para mariscos": "For seafood", "Para carnes": "For meat", "Para bebidas": "For drinks", "Del mar a tu cocina": "From the sea to your kitchen", "Sal pura de mar": "Pure sea salt", "Sal de mar sin mezclas. Hay presentaciones para tu casa y costales para restaurantes y negocios.": "Unblended sea salt, in sizes for your home and bulk sacks for restaurants and businesses.", "Ideas para tu cocina": "Ideas for your kitchen", "5 formas de disfrutar cada sabor": "5 ways to enjoy each flavor", "Elige un sabor y te damos ideas para usarlo.": "Pick a flavor and we'll give you ideas to use it.", "Envíos y pagos": "Shipping & payment", "Llega a todo México": "We ship across Mexico", "Enviamos tus sazonadores por paquetería a todo el país, o te los entregamos en persona si estás en la zona.": "We ship your seasonings anywhere in the country, or deliver in person if you're in the area.", "Envío nacional": "Nationwide shipping", "Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.": "Courier to any state. We'll send your tracking number on WhatsApp.", "Entrega local": "Local delivery", "Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.": "Home delivery or a meeting point. We'll set the day and time with you.", "Pedido por WhatsApp": "Order via WhatsApp", "Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.": "Fill your cart and send us your order. Pay by bank transfer or cash on delivery.", "Preguntas": "Questions", "Preguntas frecuentes": "FAQ", "¿Cuánto tarda mi pedido?": "How long does my order take?", "Los sabores en existencia salen en 1 a 2 días hábiles. Las sales de cítricos, jamaica y chapulín se hacen sobre pedido y tardan 3 días en prepararse. La paquetería tarda de 2 a 5 días hábiles más, según tu ciudad.": "In-stock flavors ship in 1–2 business days. Citrus, hibiscus and grasshopper salts are made to order and take 3 days. Courier delivery takes another 2–5 business days depending on your city.", "¿Cuánto cuesta el envío?": "How much is shipping?", "Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.": "It depends on your zip code and order size. We'll confirm it on WhatsApp before shipping.", "¿Pican mucho?": "Are they spicy?", "Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.": "Only Pez Diablo (chiltepin) and Coral de Fuego (grasshopper with chile) are spicy. Medusa, Dragón de Mar, Cthulhu and Vaquita Marina are not.", "¿Venden por mayoreo o a restaurantes?": "Do you sell wholesale or to restaurants?", "Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.": "Yes. We have 10, 25 and 50 kg sacks of Colima salt, and special seasoning prices for restaurants, bars and stores. Message us on WhatsApp.", "¿Cuánto duran?": "How long do they last?", "Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.": "Keep them tightly closed in a cool, dry place, away from moisture and direct sunlight. That way they keep their flavor and aroma for months.", "Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.": "Dive into a sea of flavors. Artisan salts and seasonings made in Cabo San Lucas, Baja California Sur.", "Contacto": "Contact", "Hechas en Cabo San Lucas, Baja California Sur": "Made in Cabo San Lucas, Baja California Sur", "© 2026 Gran Marinero · Todos los derechos reservados": "© 2026 Gran Marinero · All rights reserved", "Tu pedido": "Your order", "¿Cómo lo quieres recibir?": "How would you like to receive it?", "📦 Envío nacional": "📦 Nationwide shipping", "Paquetería": "Courier", "🛵 Entrega local": "🛵 Local delivery", "En la zona": "In the area", "Nombre": "Name", "Ciudad y código postal": "City and zip code", "Dirección o punto de entrega": "Address or meeting point", "El costo de envío se confirma según tu código postal.": "Shipping cost is confirmed based on your zip code.", "💬 Pedir por WhatsApp": "💬 Order via WhatsApp", "Cerrar": "Close", "Carrito": "Cart", "Tu nombre": "Your name", "Ej. Cabo San Lucas, BCS 23450": "e.g. Cabo San Lucas, BCS 23450", "Calle, número, colonia": "Street, number, neighborhood", "Agregar": "Add", "Transferencia bancaria": "Bank transfer", "Paga por transferencia o depósito a nuestra cuenta Banorte y mándanos tu comprobante por WhatsApp.": "Pay by bank transfer or deposit to our Banorte account and send us your receipt on WhatsApp.", "🏦 Pagar por transferencia": "🏦 Pay by bank transfer", "Datos para transferencia": "Transfer details", "Banco": "Bank", "Titular": "Account holder", "Monto": "Amount", "Copiar": "Copy", "Al terminar tu transferencia, envíanos tu pedido y el comprobante por WhatsApp. El envío se cotiza aparte según tu código postal.": "Once your transfer is done, send us your order and the receipt on WhatsApp. Shipping is quoted separately based on your zip code.", "💬 Enviar pedido y comprobante": "💬 Send order and receipt", "🍣 SOMOS PATROCINADORES OFICIALES DEL SASHIMI FEST 2027 360° MULTISENSORIAL 🍣": "🍣 PROUD OFFICIAL SPONSORS OF SASHIMI FEST 2027 360° MULTISENSORY 🍣"};
+const EN = {"Nosotros": "About", "Sazonadores": "Seasonings", "Sal pura": "Sea salt", "Recetas": "Recipes", "Envíos": "Shipping", "🛒 Carrito": "🛒 Cart", "Sumérgete a un mar de sabores": "Dive into a sea of flavors", "Seis sazonadores artesanales hechos con sal de mar, para mariscos, carnes, fruta y cócteles.": "Six handcrafted sea salt seasonings for seafood, meat, fruit and cocktails.", "Ver sabores →": "See flavors →", "Cómo usarlas": "How to use them", "Artesanal": "Handcrafted", "Ingredientes naturales": "Natural ingredients", "Envíos a todo México": "Shipping across Mexico", "Sabor con alma del mar": "Flavor with a sea soul", "Una tripulación de sabores": "A crew of flavors", "Cada frasco de Gran Marinero tiene su personaje del mar: una medusa, un dragón, un coral, un pez diablo, Cthulhu y una vaquita marina; todos parten de sal de mar y la combinamos con ingredientes mexicanos de verdad.": "Every Gran Marinero jar has its own sea character: a jellyfish, a sea dragon, a coral, a devil fish, Cthulhu and a vaquita porpoise; all start with sea salt, blended with real Mexican ingredients.", "Sirven para ceviches, aguachiles, cortes, fruta y para escarchar tu mezcal o tu michelada. Con una pizca el platillo ya sabe distinto.": "Use them on ceviche, aguachile, steaks and fruit, or to rim your mezcal or michelada. One pinch and the dish tastes different.", "sabores únicos": "unique flavors", "Verlos →": "See them →", "artesanal, hecho a mano": "handcrafted", "Ver recetas →": "See recipes →", "estados con envío": "states we ship to", "Ver envíos →": "See shipping →", "Entrega local →": "Local delivery →", "Tienda": "Shop", "Elige tu sazonador": "Choose your seasoning", "Toca un sabor para ver tamaños, precio y cómo usarlo.": "Tap a flavor to see sizes, price and how to use it.", "Todos": "All", "Picantes": "Spicy", "Para mariscos": "For seafood", "Para carnes": "For meat", "Para bebidas": "For drinks", "Del mar a tu cocina": "From the sea to your kitchen", "Sal pura de mar": "Pure sea salt", "Sal de mar sin mezclas. Hay presentaciones para tu casa y costales para restaurantes y negocios.": "Unblended sea salt, in sizes for your home and bulk sacks for restaurants and businesses.", "Ideas para tu cocina": "Ideas for your kitchen", "5 formas de disfrutar cada sabor": "5 ways to enjoy each flavor", "Elige un sabor y te damos ideas para usarlo.": "Pick a flavor and we'll give you ideas to use it.", "Envíos y pagos": "Shipping & payment", "Llega a todo México": "We ship across Mexico", "Enviamos tus sazonadores por paquetería a todo el país, o te los entregamos en persona si estás en la zona.": "We ship your seasonings anywhere in the country, or deliver in person if you're in the area.", "Envío nacional": "Nationwide shipping", "Paquetería a cualquier estado. Te mandamos tu número de guía por WhatsApp.": "Courier to any state. We'll send your tracking number on WhatsApp.", "Entrega local": "Local delivery", "Entrega a domicilio o en punto de encuentro. Coordinamos día y hora contigo.": "Home delivery or a meeting point. We'll set the day and time with you.", "Pedido por WhatsApp": "Order via WhatsApp", "Arma tu carrito y mándanos tu pedido. Puedes pagar por transferencia o en efectivo al recibir.": "Fill your cart and send us your order. Pay by bank transfer or cash on delivery.", "Preguntas": "Questions", "Preguntas frecuentes": "FAQ", "¿Cuánto tarda mi pedido?": "How long does my order take?", "Los sabores en existencia salen en 1 a 2 días hábiles. Las sales de cítricos, jamaica y chapulín se hacen sobre pedido y tardan 3 días en prepararse. La paquetería tarda de 2 a 5 días hábiles más, según tu ciudad.": "In-stock flavors ship in 1–2 business days. Citrus, hibiscus and grasshopper salts are made to order and take 3 days. Courier delivery takes another 2–5 business days depending on your city.", "¿Cuánto cuesta el envío?": "How much is shipping?", "Depende de tu código postal y del tamaño del pedido. Te lo confirmamos por WhatsApp antes de enviar.": "It depends on your zip code and order size. We'll confirm it on WhatsApp before shipping.", "¿Pican mucho?": "Are they spicy?", "Solo Pez Diablo (chiltepín) y Coral de Fuego (chapulín con chile) pican. Medusa, Dragón de Mar, Cthulhu y Vaquita Marina no pican.": "Only Pez Diablo (chiltepin) and Coral de Fuego (grasshopper with chile) are spicy. Medusa, Dragón de Mar, Cthulhu and Vaquita Marina are not.", "¿Venden por mayoreo o a restaurantes?": "Do you sell wholesale or to restaurants?", "Sí. Tenemos costales de 10, 25 y 50 kg de sal de Colima, y precios especiales en sazonadores para restaurantes, bares y tiendas. Escríbenos por WhatsApp.": "Yes. We have 10, 25 and 50 kg sacks of Colima salt, and special seasoning prices for restaurants, bars and stores. Message us on WhatsApp.", "¿Cuánto duran?": "How long do they last?", "Guárdalos bien cerrados en un lugar fresco y seco, lejos de la humedad y del sol directo. Así conservan su sabor y aroma por meses.": "Keep them tightly closed in a cool, dry place, away from moisture and direct sunlight. That way they keep their flavor and aroma for months.", "Sumérgete a un mar de sabores. Sales y sazonadores artesanales hechos en Cabo San Lucas, Baja California Sur.": "Dive into a sea of flavors. Artisan salts and seasonings made in Cabo San Lucas, Baja California Sur.", "Contacto": "Contact", "Hechas en Cabo San Lucas, Baja California Sur": "Made in Cabo San Lucas, Baja California Sur", "© 2026 Gran Marinero · Todos los derechos reservados": "© 2026 Gran Marinero · All rights reserved", "Tu pedido": "Your order", "¿Cómo lo quieres recibir?": "How would you like to receive it?", "📦 Envío nacional": "📦 Nationwide shipping", "Paquetería": "Courier", "🛵 Entrega local": "🛵 Local delivery", "En la zona": "In the area", "Nombre": "Name", "Ciudad y código postal": "City and zip code", "Dirección o punto de entrega": "Address or meeting point", "El costo de envío se confirma según tu código postal.": "Shipping cost is confirmed based on your zip code.", "💬 Pedir por WhatsApp": "💬 Order via WhatsApp", "Cerrar": "Close", "Carrito": "Cart", "Tu nombre": "Your name", "Ej. Cabo San Lucas, BCS 23450": "e.g. Cabo San Lucas, BCS 23450", "Calle, número, colonia": "Street, number, neighborhood", "Agregar": "Add", "Transferencia bancaria": "Bank transfer", "Paga por transferencia o depósito a nuestra cuenta y mándanos tu comprobante por WhatsApp.": "Pay by bank transfer or deposit to our account and send us your receipt on WhatsApp.", "🏦 Pagar por transferencia": "🏦 Pay by bank transfer", "Datos para transferencia": "Transfer details", "Banco": "Bank", "Titular": "Account holder", "Monto": "Amount", "Copiar": "Copy", "Al terminar tu transferencia, envíanos tu pedido y el comprobante por WhatsApp. El envío se cotiza aparte según tu código postal.": "Once your transfer is done, send us your order and the receipt on WhatsApp. Shipping is quoted separately based on your zip code.", "💬 Enviar pedido y comprobante": "💬 Send order and receipt", "🍣 SOMOS PATROCINADORES OFICIALES DEL SASHIMI FEST 2027 360° MULTISENSORIAL 🍣": "🍣 PROUD OFFICIAL SPONSORS OF SASHIMI FEST 2027 360° MULTISENSORY 🍣"};
 const origText=new WeakMap();
 function translateStatic(){
   const skip="script,style,#grid,#pure,#tabs,#recipe,#items,#pmc,#umc,#salpage,#langBtn,#sub,.facts b";
@@ -940,7 +977,7 @@ function goWA(text){
 }
 function sendWA(){
   if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
-  goWA(orderText("Transferencia o efectivo al recibir (por confirmar)"));
+  track("wa"); goWA(orderText("Transferencia o efectivo al recibir (por confirmar)"));
 }
 function payBank(){
   if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
@@ -952,7 +989,7 @@ function copyClabe(btn){ const done=()=>{btn.textContent=T("¡Copiada!","Copied!
   try{ navigator.clipboard.writeText(CLABE).then(done,()=>{btn.textContent=CLABE}); }catch(e){ btn.textContent=CLABE; } }
 function sendBank(){
   if(!cart.length) return showMsg(T("Agrega al menos un producto a tu carrito.","Add at least one product to your cart."));
-  goWA(orderText("Transferencia a Banorte (CLABE "+CLABE+"). Adjunto mi comprobante 🧾"));
+  track("tr"); goWA(orderText("Transferencia a "+BANK.banco+" (CLABE "+CLABE+"). Adjunto mi comprobante 🧾"));
 }
 function openCart(){ document.getElementById("drawer").classList.add("on"); document.getElementById("overlay").classList.add("on"); }
 function closeCart(){ document.getElementById("drawer").classList.remove("on"); document.getElementById("overlay").classList.remove("on"); }
@@ -1039,6 +1076,110 @@ addEventListener("popstate",()=>{ const h=location.hash.slice(1); if(P.some(x=>x
 (function(){ const fin=new Date("2027-03-22T00:00:00-07:00"); const el=document.getElementById("promo");
   if(new Date()>=fin){ el.remove(); return; } document.body.classList.add("has-promo"); })();
 function closePromo(){ const el=document.getElementById("promo"); if(el) el.remove(); document.body.classList.remove("has-promo"); }
+
+
+// ================= AJUSTES GUARDADOS + VISITAS + MODO VENDEDOR =================
+const DEF_PRECIOS = {}; [...P, ...PURE].forEach(p=>p.sizes.forEach((z,i)=>DEF_PRECIOS[p.id+"-"+i]=z[1]));
+const DEF_TC = TC, DEF_BANK = {...BANK};
+const fmtClabe = c => c.replace(/^(\d{3})(\d{3})(\d+)$/,"$1 $2 $3");
+function aplicarAjustes(c){
+  c = c || {};
+  [...P, ...PURE].forEach(p=>p.sizes.forEach((z,i)=>{ const v=c.precios&&c.precios[p.id+"-"+i]; z[1]=Number.isFinite(v)&&v>0?v:DEF_PRECIOS[p.id+"-"+i]; }));
+  TC = Number.isFinite(c.tc)&&c.tc>0 ? c.tc : DEF_TC;
+  BANK.banco = c.banco||DEF_BANK.banco; BANK.titular = c.titular||DEF_BANK.titular; BANK.clabe = c.clabe||DEF_BANK.clabe; CLABE = BANK.clabe;
+  document.getElementById("bkBanco").textContent=BANK.banco; document.getElementById("bkTitular").textContent=BANK.titular; document.getElementById("bkClabe").textContent=fmtClabe(BANK.clabe);
+  renderGrid(curF); renderPure(); renderCart(); renderTabs(curTab); if(curSalt) renderSalt(curSalt,true);
+  if(curProd&&document.getElementById("pm").classList.contains("on")) document.getElementById("pmc").innerHTML=prodHTML(curProd);
+}
+const enWeb = /^(www\.)?granmarinero\.(com|vercel\.app)$/.test(location.hostname) || /\.vercel\.app$/.test(location.hostname);
+if(enWeb) fetch("/api/ajustes").then(r=>r.ok?r.json():{}).then(c=>{ if(c&&(c.precios||c.tc||c.clabe)) aplicarAjustes(c); }).catch(()=>{});
+
+// Visitas: solo en la página publicada, de personas, una vez por sesión, y nunca desde el aparato del vendedor.
+function esMio(){ try{return localStorage.getItem("gm_yo")==="1"}catch(e){return false} }
+function track(t,extra){ if(!enWeb||esMio()||location.pathname==="/vendedor") return;
+  try{ fetch("/api/visitas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t,...(extra||{})}),keepalive:true}).catch(()=>{}); }catch(e){} }
+(function(){
+  try{ if(sessionStorage.getItem("gm_v")) return; sessionStorage.setItem("gm_v","1"); }catch(e){}
+  const q=new URLSearchParams(location.search), src=(q.get("utm_source")||"").toLowerCase(), ref=document.referrer.toLowerCase();
+  let o="directo";
+  if(q.has("fbclid")||/facebook|fb\b/.test(src)||/facebook\.com|fb\.me|m\.facebook/.test(ref)) o="facebook";
+  if(/instagram|ig\b/.test(src)||/instagram\.com/.test(ref)) o="instagram";
+  if(/tiktok/.test(src+ref)) o="tiktok";
+  if(/whatsapp|wa\b/.test(src)||/whatsapp|wa\.me/.test(ref)) o="whatsapp";
+  if(q.has("gclid")||/google/.test(src+ref)) o="google";
+  if(o==="directo"&&(src||(ref&&!ref.includes(location.hostname)))) o="otro";
+  track("v",{o,d:matchMedia("(max-width:820px)").matches||/Mobi|Android|iPhone/.test(navigator.userAgent)?"celular":"computadora"});
+})();
+
+// ---------- Modo vendedor (/vendedor) ----------
+const VND = location.pathname==="/vendedor";
+function vndAPI(url,opt){ return fetch(url,{credentials:"same-origin",...opt,headers:{"Content-Type":"application/json",...(opt&&opt.headers||{})}}); }
+function vndShell(inner){ let el=document.getElementById("vnd"); if(!el){ el=document.createElement("div"); el.id="vnd"; el.className="vnd"; document.body.appendChild(el); }
+  el.innerHTML=`<div class="vnd-bar"><img src="img/logo.png" alt=""><b>Modo vendedor</b><a href="/" class="vnd-ver">Ver tienda ↗</a></div><div class="vnd-in">${inner}</div>`; document.body.classList.add("locked"); return el; }
+function vndLogin(msg){
+  vndShell(`<form class="vnd-card vnd-login" id="vndLogin"><h2>Entrar al modo vendedor</h2><label>Contraseña<input type="password" name="clave" autocomplete="current-password" required maxlength="200"></label><button class="btn btn-gold">Entrar</button><p class="vnd-msg" role="status">${msg||""}</p></form>`);
+  document.getElementById("vndLogin").addEventListener("submit",async e=>{ e.preventDefault(); const f=e.currentTarget, m=f.querySelector(".vnd-msg"); m.textContent="Verificando…";
+    try{ const r=await vndAPI("/api/vendedor?accion=entrar",{method:"POST",body:JSON.stringify({clave:f.elements.clave.value})}); f.elements.clave.value="";
+      if(r.ok) return vndPanel();
+      m.textContent = r.status===429?"Demasiados intentos. Espera 10 minutos.": r.status===503?"Falta configurar el modo vendedor en Vercel (base de datos y contraseña).":"Contraseña incorrecta."; }
+    catch(_){ m.textContent="No se pudo conectar. Intenta de nuevo."; } });
+}
+const NOM={facebook:"Facebook",instagram:"Instagram",google:"Google",tiktok:"TikTok",whatsapp:"WhatsApp",otro:"Otro sitio",directo:"Directo / escrito",celular:"Celular",computadora:"Computadora"};
+const lista=(o,max)=>{ const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]).slice(0,max||9); return e.length?e.map(([k,v])=>`<span class="vnd-chip">${NOM[k]||k} <b>${v}</b></span>`).join(""):'<span class="vnd-mut">Sin datos todavía</span>'; };
+async function vndVisitas(){
+  const box=document.getElementById("vndVis"); box.innerHTML='<p class="vnd-mut">Cargando…</p>';
+  try{ const r=await vndAPI("/api/visitas"); if(!r.ok) throw r.status; const s=await r.json();
+    const card=(t,n)=>`<div class="vnd-stat"><small>${t}</small><b>${s[n].hoy}</b><span>hoy</span><em>7 días: ${s[n].semana} · 30 días: ${s[n].mes} · total: ${s[n].total}</em></div>`;
+    box.innerHTML=`<div class="vnd-stats">${card("👀 Visitas","v")}${card("💬 Pedidos por WhatsApp","wa")}${card("🏦 Pagos por transferencia","tr")}</div>
+      <h4>¿De dónde llegaron? (30 días)</h4><div class="vnd-chips">${lista(s.origen)}</div>
+      <h4>Aparato</h4><div class="vnd-chips">${lista(s.aparato)}</div>
+      <h4>Ciudades</h4><div class="vnd-chips">${lista(s.ciudad,8)}</div>
+      ${(s.ultimas||[]).length?`<details><summary>Últimas visitas</summary>${s.ultimas.map(u=>`<div class="vnd-ult">${new Date(u.f).toLocaleString("es-MX",{timeZone:"America/Mazatlan",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})} · ${NOM[u.o]||u.o} · ${NOM[u.d]||u.d} · ${u.c}</div>`).join("")}</details>`:""}
+      <button type="button" class="vnd-link" id="vndReset">Poner contador en cero</button>
+      <p class="vnd-mut">Tus propias visitas desde este aparato y esta conexión no se cuentan.</p>`;
+    document.getElementById("vndReset").onclick=async()=>{ if(!document.getElementById("vndReset").dataset.ok){ document.getElementById("vndReset").dataset.ok=1; document.getElementById("vndReset").textContent="¿Seguro? Toca otra vez para borrar todo"; return; }
+      await vndAPI("/api/visitas",{method:"POST",body:JSON.stringify({reset:true})}); vndVisitas(); };
+  }catch(e){ box.innerHTML=`<p class="vnd-mut">${e===503?"El contador necesita la base de datos (Vercel → Storage → Upstash Redis).":"No se pudo cargar el contador."}</p>`; }
+}
+function vndPanel(){
+  try{ localStorage.setItem("gm_yo","1"); }catch(e){}
+  const fila=(p,i,z)=>`<label class="vnd-p"><span>${z[0]}</span><i>$</i><input type="number" min="1" max="100000" step="1" data-k="${p.id}-${i}" value="${z[1]}"><small data-u="${p.id}-${i}">${usd(z[1])}</small></label>`;
+  const prod=p=>`<div class="vnd-prod" style="--c:${p.color||'#0f4c6e'}">${p.img?`<img src="${p.img}" alt="">`:`<div class="vnd-ic">${p.ic||"🧂"}</div>`}<div><b>${p.char||L(p.name)}</b><small>${p.char?L(p.name):""}</small><div class="vnd-ps">${p.sizes.map((z,i)=>fila(p,i,z)).join("")}</div></div></div>`;
+  vndShell(`<div class="vnd-tabs"><button class="on" data-t="precios">💲 Precios</button><button data-t="pago">🏦 Dólar y pago</button><button data-t="vis">📊 Visitas</button><button data-t="salir" class="vnd-out">Salir</button></div>
+   <section class="vnd-card" data-p="precios"><h3>Sazonadores</h3>${P.map(prod).join("")}<h3>Sal pura de mar</h3>${PURE.map(prod).join("")}</section>
+   <section class="vnd-card" data-p="pago" hidden><h3>Tipo de cambio</h3><label class="vnd-f">Pesos por dólar<input type="number" id="vTc" min="5" max="50" step="0.01" value="${TC}"></label>
+     <h3>Datos para transferencia</h3><label class="vnd-f">Banco<input id="vBanco" maxlength="40" value="${BANK.banco}"></label><label class="vnd-f">Titular<input id="vTitular" maxlength="80" value="${BANK.titular}"></label>
+     <label class="vnd-f">CLABE interbancaria (18 dígitos)<input id="vClabe" inputmode="numeric" maxlength="22" value="${fmtClabe(BANK.clabe)}"></label><p class="vnd-mut" id="vClabeOk"></p></section>
+   <section class="vnd-card" data-p="vis" hidden><div id="vndVis"></div></section>
+   <div class="vnd-save"><span id="vndMsg" role="status"></span><button class="btn btn-gold" id="vndSave">Guardar cambios</button></div>`);
+  const el=document.getElementById("vnd");
+  el.querySelectorAll(".vnd-tabs button").forEach(b=>b.onclick=async()=>{ if(b.dataset.t==="salir"){ await vndAPI("/api/vendedor?accion=salir",{method:"POST"}).catch(()=>{}); return vndLogin("Sesión cerrada."); }
+    el.querySelectorAll(".vnd-tabs button").forEach(x=>x.classList.toggle("on",x===b)); el.querySelectorAll("[data-p]").forEach(s=>s.hidden=s.dataset.p!==b.dataset.t);
+    el.querySelector(".vnd-save").hidden=b.dataset.t==="vis"; if(b.dataset.t==="vis") vndVisitas(); });
+  const refreshUsd=()=>{ const tc=Number(document.getElementById("vTc").value)||TC; el.querySelectorAll("[data-k]").forEach(i=>{ el.querySelector(`[data-u="${i.dataset.k}"]`).textContent="US$"+((Number(i.value)||0)/tc).toFixed(2); }); };
+  el.addEventListener("input",e=>{ if(e.target.matches("[data-k],#vTc")) refreshUsd(); if(e.target.id==="vClabe") chkClabe(); });
+  const clabeOk=c=>{ if(!/^\d{18}$/.test(c)) return false; const w=[3,7,1]; let s=0; for(let i=0;i<17;i++) s+=(Number(c[i])*w[i%3])%10; return (10-(s%10))%10===Number(c[17]); };
+  const chkClabe=()=>{ const c=document.getElementById("vClabe").value.replace(/\D/g,""), m=document.getElementById("vClabeOk");
+    m.textContent = c.length<18?`Faltan ${18-c.length} dígitos.`: clabeOk(c)?"✓ CLABE válida":"✗ Esa CLABE no es válida: revisa los números."; m.className="vnd-mut "+(clabeOk(c)?"ok":"bad"); return clabeOk(c); };
+  chkClabe();
+  document.getElementById("vndSave").onclick=async()=>{
+    const m=document.getElementById("vndMsg"), precios={}; let bad=null;
+    el.querySelectorAll("[data-k]").forEach(i=>{ const n=Math.round(Number(i.value)); if(!(n>=1&&n<=100000)) bad=i; else precios[i.dataset.k]=n; });
+    if(bad){ bad.focus(); m.textContent="Revisa ese precio."; return; }
+    if(!chkClabe()){ el.querySelector('[data-t="pago"]').click(); m.textContent="La CLABE no es válida."; return; }
+    const body={precios, tc:Number(document.getElementById("vTc").value), banco:document.getElementById("vBanco").value, titular:document.getElementById("vTitular").value, clabe:document.getElementById("vClabe").value.replace(/\D/g,"")};
+    m.textContent="Guardando…";
+    try{ const r=await vndAPI("/api/ajustes",{method:"POST",body:JSON.stringify(body)});
+      if(r.status===401) return vndLogin("Tu sesión terminó. Entra otra vez.");
+      if(!r.ok){ const j=await r.json().catch(()=>({})); m.textContent="No se guardó: "+({tc:"tipo de cambio fuera de rango",banco:"falta el banco",titular:"falta el titular",clabe:"CLABE no válida",precio:"un precio no es válido"}[j.error]||"intenta de nuevo"); return; }
+      aplicarAjustes(await r.json()); m.textContent="✓ Guardado. La tienda ya muestra los cambios.";
+    }catch(_){ m.textContent="No se pudo conectar."; }
+  };
+}
+if(VND){
+  if(!enWeb) vndShell('<div class="vnd-card"><p>El modo vendedor funciona en la página publicada (granmarinero.vercel.app/vendedor).</p></div>');
+  else vndAPI("/api/vendedor").then(r=>r.json()).then(j=>{ if(j.ok) vndPanel(); else vndLogin(j.falta?"Falta configurar el modo vendedor en Vercel: "+(j.falta==="base"?"conectar la base de datos (Storage → Upstash Redis).":"crear la variable GM_VENDEDOR_CLAVE."):""); }).catch(()=>vndLogin("No se pudo conectar."));
+}
 
 // burbujas
 const bb=document.getElementById("bubbles");
